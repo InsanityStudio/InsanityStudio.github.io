@@ -37,6 +37,7 @@ svg.g .ks{fill:none;stroke:rgba(255,255,255,.92);stroke-width:1.6;stroke-linecap
 .th{flex:none;width:104px;height:72px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 2px 8px rgba(0,0,0,.3);opacity:.85;transform:scale(.46);transition:transform .26s var(--ei),opacity .26s}
 .th img{display:block;width:100%;height:100%;object-fit:cover}
 .th.logo{width:76px;height:76px;background:rgba(255,255,255,.1)}.th.logo img{object-fit:contain;padding:14%}
+.th.bare{background:none;box-shadow:none;border-radius:0;overflow:visible}.th.bare img{padding:4%}.light .th.bare{box-shadow:none}
 .it.on .th{opacity:1;transform:none}
 .tx{position:relative;margin-left:35px}
 .t{font-size:22px;color:rgba(255,255,255,.62);text-shadow:0 1px 3px rgba(0,0,0,.25);transition:color .2s,text-shadow .2s}
@@ -141,7 +142,7 @@ astro:'<rect x="2" y="2" width="20" height="20" rx="3.4"/><rect class="k" x="8" 
 astro5:'<path d="M2 3.51H8.17L11.72 12.21 15.37 3.51H21.02L13.82 20.49H9.18Z"/><path d="M2.3 3.8H8L11.2 11.3H5.4ZM15.55 3.8H20.6L17.6 11.3H12.3Z" style="fill:rgba(255,255,255,.3);stroke:none"/>',
 mail:'<rect x="2" y="5" width="20" height="14.5" rx="1.6"/><path class="ks" d="M2.8 6.2l9.2 7.2 9.2-7.2"/>'};
 const g=k=>`<svg class="g" viewBox="0 0 24 24">${I[k]||I.cube}</svg>`;
-const icon=(k,fb,kl)=>k&&!I[k]&&/[./]/.test(k)?`<div class="th${/\.svg($|\?)/i.test(k)?' logo':''}"><img src="${esc(k)}"${kl?` data-dark="${esc(k)}" data-light="${esc(kl)}"`:''} alt="" data-fb="${esc(fb&&I[fb]?fb:'cube')}"></div>`:g(k);
+const icon=(k,fb,kl,bare)=>k&&!I[k]&&/[./]/.test(k)?`<div class="th${/\.svg($|\?)/i.test(k)?' logo':''}${bare?' bare':''}"><img src="${esc(k)}"${kl?` data-dark="${esc(k)}" data-light="${esc(kl)}"`:''} alt="" data-fb="${esc(fb&&I[fb]?fb:'cube')}"></div>`:g(k);
 let ST={theme:18,clock:0,sound:0,waves:0,c:2,sel:{}};
 try{Object.assign(ST,JSON.parse(localStorage.getItem('xmbweb')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('xmbweb',JSON.stringify(ST))}catch(e){}};
@@ -203,7 +204,7 @@ const sf=k=>{if(ST.sound!=0)return;const b=CUS[k]||(k=='cat'&&CUS.move);if(b&&AC
 
 /* ---------- links ---------- */
 function go(url,same){const a=document.createElement('a');a.href=url;if(!same){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove()}
-const toItem=x=>x.action=='off'?{n:x.title,s:x.desc||'',i:x.icon||'power',a:()=>dlg('Turn off the system?',['Yes','No'],i=>{if(i==0)off(false)},1)}:({n:x.title,s:x.desc||'',i:x.icon||'cube',fb:x.fallbackIcon,il:x.iconLight,repo:x.repo,rs:x.sameTab,
+const toItem=x=>x.action=='off'?{n:x.title,s:x.desc||'',i:x.icon||'power',a:()=>dlg('Turn off the system?',['Yes','No'],i=>{if(i==0)off(false)},1)}:({n:x.title,s:x.desc||'',i:x.icon||'cube',fb:x.fallbackIcon,il:x.iconLight,bare:x.iconPlain,repo:x.repo,rs:x.sameTab,
   l:x.links?x.links.map(y=>({n:y.title,v:y.desc,a:y.url?()=>go(y.url,y.sameTab):null})):undefined,
   a:x.url?()=>go(x.url,x.sameTab):()=>dlg(x.message||x.desc||'Nothing here yet.')});
 
@@ -230,7 +231,7 @@ C.forEach(c=>{if(!c.it.length)c.it.push({n:'No items yet',s:'Add items in links.
 /* ---------- build ---------- */
 const xmb=$('#xmb'),stage=$('#stage'),subEl=$('#sub'),subl=$('#subl'),black=$('#black');
 let ci=Math.min(ST.c|0,C.length-1);
-xmb.innerHTML=C.map((c,i)=>`<div class="cat" data-c="${i}">${icon(c.i)}<b>${esc(c.n)}</b></div>`).join('')+C.map((c,i)=>`<div class="list" data-l="${i}">${c.it.map((it,j)=>`<div class="it" data-j="${j}"><div class="ic">${icon(it.i,it.fb,it.il)}</div><div class="tx"><div class="t">${esc(it.n)}</div><div class="d">${esc(it.s)}</div></div></div>`).join('')}</div>`).join('');
+xmb.innerHTML=C.map((c,i)=>`<div class="cat" data-c="${i}">${icon(c.i)}<b>${esc(c.n)}</b></div>`).join('')+C.map((c,i)=>`<div class="list" data-l="${i}">${c.it.map((it,j)=>`<div class="it" data-j="${j}"><div class="ic">${icon(it.i,it.fb,it.il,it.bare)}</div><div class="tx"><div class="t">${esc(it.n)}</div><div class="d">${esc(it.s)}</div></div></div>`).join('')}</div>`).join('');
 const catEls=[...xmb.querySelectorAll('.cat')],listEls=[...xmb.querySelectorAll('.list')];
 C.forEach((c,i)=>c.it.forEach((it,j)=>it.el=listEls[i].children[j]));
 xmb.querySelectorAll('.th img').forEach(im=>{const swap=()=>im.parentNode.outerHTML=g(im.dataset.fb);if(im.complete&&!im.naturalWidth)swap();else im.addEventListener('error',swap)});

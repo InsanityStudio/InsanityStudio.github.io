@@ -23,6 +23,7 @@
                (.svg images are shown whole in a square tile, good for logos)
      fallbackIcon – built-in icon used if the image file is missing (optional)
      iconLight    – image used instead on the White theme, e.g. a dark logo (optional)
+     iconPlain    – true to show an image on its own, without the glass tile (optional)
      url     – LEFT-CLICK link: opened by click, tap, Enter or Space (optional)
      repo    – RIGHT-CLICK link: opened by right-click, long-press on
                phones, or Shift+Enter on a keyboard                 (optional)
@@ -52,7 +53,7 @@ window.SITE = {
       { title: 'This Website', desc: 'The source code for this website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io', repo: 'https://github.com/InsanityStudio/screleted' },
     ]},
     { title: 'Astronomical', icon: 'astro', items: [
-      { title: 'Astronomical V', desc: 'Play on itch.io', icon: 'astro5', url: 'https://itsenderium.itch.io/astronomical-v', repo: 'https://scratch.mit.edu/projects/863738897' },
+      { title: 'Astronomical V', desc: 'Play on itch.io', icon: 'img/astronomical-v.svg', iconPlain: true, fallbackIcon: 'astro5', url: 'https://itsenderium.itch.io/astronomical-v', repo: 'https://scratch.mit.edu/projects/863738897' },
       { title: 'Astronomical the Third', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/470794921' },
       { title: 'Astronomical the Sequel', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/406633235' },
       { title: 'Astronomical', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/971366506' },
