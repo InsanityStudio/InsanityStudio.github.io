@@ -31,7 +31,8 @@
      action  – 'off' makes the item turn the system off             (optional)
 
    Built-in icons: game, disc, wrench, toolbox, code, terminal, repo, folder,
-   notepad, search, blocks, branch (GitHub profiles), puzzle (Scratch profiles), globe, link, star, user, adduser, chat, mail,
+   notepad, search, blocks, branch (GitHub profiles), puzzle (Scratch profiles),
+   astro (Astronomical), astro5 (Astronomical V), globe, link, star, user, adduser, chat, mail,
    info, cube, palette, clock, download, display, keyboard, power, speaker, font
    ===================================================================== */
 window.SITE = {
@@ -50,8 +51,8 @@ window.SITE = {
       { title: 'Screleted', desc: 'View any Scratch profile', icon: 'blocks', url: 'https://screleted.pages.dev', repo: 'https://github.com/InsanityStudio/screleted' },
       { title: 'This Website', desc: 'The source code for this website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io', repo: 'https://github.com/InsanityStudio/screleted' },
     ]},
-    { title: 'Astronomical', icon: 'star', items: [
-      { title: 'Astronomical V', desc: 'Play on itch.io', icon: 'disc', url: 'https://itsenderium.itch.io/astronomical-v', repo: 'https://scratch.mit.edu/projects/863738897' },
+    { title: 'Astronomical', icon: 'astro', items: [
+      { title: 'Astronomical V', desc: 'Play on itch.io', icon: 'astro5', url: 'https://itsenderium.itch.io/astronomical-v', repo: 'https://scratch.mit.edu/projects/863738897' },
       { title: 'Astronomical the Third', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/470794921' },
       { title: 'Astronomical the Sequel', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/406633235' },
       { title: 'Astronomical', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/971366506' },
