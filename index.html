@@ -98,61 +98,12 @@ body.light{color:#1d2433;--f:url(#gld);--r:url(#rimd)}
 <div id="hint"><span class="kb"><kbd>← → ↑ ↓</kbd>Move</span><span class="kb"><kbd>Enter</kbd><kbd>Space</kbd>Select</span><span class="kb"><kbd>Esc</kbd>Back</span><span class="tc">Swipe to move · Tap to open · Swipe right to go back</span></div>
 <div id="black"><p>Tap, click or press any key to start</p></div>
 
-<script>
-/* =====================================================================
-   EDIT YOUR SITE HERE  (this is the only part you need to change)
-
-   name     – your name, shown in the Users column
-   github   – your GitHub profile link
-   sections – each one is a column on the bar, in order.
-              title  : column name           icon   : built-in icon name (list below)
-              select : which item starts selected (0 = first, optional)
-              items  : the entries in that column
-
-   Each item can have:
-     title   – the text in the list                       (required)
-     desc    – small line under the title when selected   (optional)
-     icon    – built-in icon name OR an image path/URL, e.g. "img/mygame.png"
-     url     – link opened with Enter / Space / click     (optional)
-     links   – a list of { title, url, desc } shown on the right instead,
-               e.g. "Play" and "Source code"               (optional)
-     message – text shown in a pop-up if there is no url or links (optional)
-     sameTab – true to open the link in the same tab       (optional)
-
-   Built-in icons: game, disc, wrench, toolbox, code, terminal, repo, folder,
-   globe, link, star, user, adduser, chat, mail, info, cube, palette, clock,
-   download, display, keyboard, power, speaker, font
-   ===================================================================== */
-const SITE = {
-  name: 'InsanityStudio',
-  github: 'https://github.com/InsanityStudio',
-  sections: [
-    { title: 'Games', icon: 'game', items: [
-      { title: 'Starfield Run', desc: 'Side-scrolling space shooter in the browser', icon: 'disc', links: [
-        { title: 'Play', url: 'https://your-username.github.io/starfield-run' },
-        { title: 'Source Code', url: 'https://github.com/your-username/starfield-run' } ] },
-      { title: 'Block Drop', desc: 'Falling-block puzzle game', icon: 'disc', url: 'https://github.com/your-username/block-drop' },
-      { title: 'Pixel Pong', desc: 'Two-player pong for one keyboard', icon: 'game', url: 'https://github.com/your-username/pixel-pong' },
-    ]},
-    { title: 'Tools', icon: 'wrench', items: [
-      { title: 'XMB Web', desc: 'This website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io' },
-      { title: 'JSON Formatter', desc: 'Pretty-prints and checks JSON', icon: 'terminal', url: 'https://github.com/your-username/json-formatter' },
-      { title: 'Colour Picker', desc: 'Pick colours and copy hex codes', icon: 'palette', url: 'https://github.com/your-username/colour-picker' },
-      { title: 'Dotfiles', desc: 'My editor and shell setup', icon: 'folder', url: 'https://github.com/your-username/dotfiles' },
-    ]},
-    { title: 'Friends', icon: 'chat', items: [
-      { title: 'Add a Friend', desc: 'Follow me on GitHub', icon: 'adduser', url: 'https://github.com/InsanityStudio' },
-      { title: 'friend-one', desc: 'Game developer', icon: 'user', url: 'https://github.com/friend-one' },
-      { title: 'friend-two', desc: 'Makes command-line tools', icon: 'user', url: 'https://github.com/friend-two' },
-    ]},
-  ]
-};
-/* ===================== end of the part to edit ===================== */
-</script>
+<script src="links.js"></script>
 
 <script>
 {
 const $=q=>document.querySelector(q),root=document.documentElement;
+const SITE=window.SITE||{name:'',github:'',sections:[{title:'Links',icon:'link',items:[{title:'links.js is missing',desc:'Put links.js next to index.html',icon:'info'}]}]};SITE.sections=SITE.sections||[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- icons: glossy filled glyphs; .k = dark detail, .s = glossy stroke, .ks = dark stroke ---------- */
 const I={
@@ -163,7 +114,7 @@ game:'<path d="M7 6.5h10c2.6 0 4.4 1.9 4.8 4.5l.95 5.6c.35 2-2 3.3-3.4 1.8l-2.6-
 wrench:'<path d="M20.6 6.4a5.6 5.6 0 0 1-7.3 6.9l-7.4 7.4a2.4 2.4 0 0 1-3.4-3.4l7.4-7.4a5.6 5.6 0 0 1 6.9-7.3L13.6 6l.7 3.1 3.1.7z"/><circle class="k" cx="4.6" cy="19.2" r="1"/>',
 chat:'<path d="M2 4.5C2 3.7 2.7 3 3.5 3h11c.8 0 1.5.7 1.5 1.5v7c0 .8-.7 1.5-1.5 1.5H8l-3.5 3v-3h-1C2.7 13 2 12.3 2 11.5z" opacity=".7"/><path d="M8 9.5C8 8.7 8.7 8 9.5 8h11c.8 0 1.5.7 1.5 1.5v7c0 .8-.7 1.5-1.5 1.5h-1v3L16 18h-6.5C8.7 18 8 17.3 8 16.5z"/><path class="ks" d="M11.5 11.6h7M11.5 14.4h4.5"/>',
 cube:'<path d="M12 2.5l8.6 4.8L12 12.1 3.4 7.3z"/><path d="M3.4 7.3L12 12.1v9.4l-8.6-4.8z"/><path class="k" d="M3.4 7.3L12 12.1v9.4l-8.6-4.8z" style="opacity:.3"/><path d="M20.6 7.3v9.4L12 21.5v-9.4z"/><path class="k" d="M20.6 7.3v9.4L12 21.5v-9.4z" style="opacity:.6"/>',
-palette:'<path d="M12 2.5C6.5 2.5 2 6.6 2 11.8c0 5.3 4.4 9.7 9.8 9.7 1.6 0 2.4-1 2.4-2.2 0-1.5-1.4-2-.5-3.3.7-1 2.2-.9 3.6-.9 3 0 4.7-1.8 4.7-4.6C22 6.1 17.5 2.5 12 2.5z"/><circle cx="7" cy="12" r="1.7" style="fill:#e8403a"/><circle cx="8.6" cy="7.3" r="1.7" style="fill:#f2b330"/><circle cx="13.2" cy="5.9" r="1.7" style="fill:#3fbf5a"/><circle cx="17.4" cy="8.6" r="1.7" style="fill:#3a8fe8"/>',
+palette:'<path d="M12 2.5C6.5 2.5 2 6.6 2 11.8c0 5.3 4.4 9.7 9.8 9.7 1.6 0 2.4-1 2.4-2.2 0-1.5-1.4-2-.5-3.3.7-1 2.2-.9 3.6-.9 3 0 4.7-1.8 4.7-4.6C22 6.1 17.5 2.5 12 2.5z"/><circle class="k" cx="7" cy="12" r="1.7"/><circle class="k" cx="8.6" cy="7.3" r="1.7"/><circle class="k" cx="13.2" cy="5.9" r="1.7"/><circle class="k" cx="17.4" cy="8.6" r="1.7"/>',
 clock:'<circle cx="12" cy="12" r="10"/><path class="ks" d="M12 6.5V12l3.8 2.4" style="stroke-width:2"/>',
 speaker:'<path d="M3 9h3.8L12 4.6v14.8L6.8 15H3z"/><path class="s" d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8M18.3 5.8a8.6 8.6 0 0 1 0 12.4"/>',
 display:'<rect x="2" y="3.5" width="20" height="13.5" rx="1.6"/><rect class="k" x="3.8" y="5.2" width="16.4" height="10" rx=".6"/><path d="M9 17h6l.8 3H8.2z"/><rect x="6.5" y="19.6" width="11" height="1.6" rx=".8"/>',
@@ -183,7 +134,7 @@ star:'<path d="M12 2.2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3l-6 3.3 1.3-6.7-5-4.7 
 mail:'<rect x="2" y="5" width="20" height="14.5" rx="1.6"/><path class="ks" d="M2.8 6.2l9.2 7.2 9.2-7.2"/>'};
 const g=k=>`<svg class="g" viewBox="0 0 24 24">${I[k]||I.cube}</svg>`;
 const icon=k=>k&&!I[k]&&/[./]/.test(k)?`<div class="th"><img src="${esc(k)}" alt=""></div>`:g(k);
-let ST={theme:0,clock:0,sound:0,waves:0,c:2,sel:{}};
+let ST={theme:18,clock:0,sound:0,waves:0,c:2,sel:{}};
 try{Object.assign(ST,JSON.parse(localStorage.getItem('xmbweb')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('xmbweb',JSON.stringify(ST))}catch(e){}};
 let VT=-50,VB=770,SC=1;
@@ -265,9 +216,9 @@ const C=[
   {n:'System Settings',s:'Information, controls and defaults.',i:'cube',l:[
    {n:'System Information',a:()=>dlg(`XMB Web\nOwner: ${SITE.name}\nScreen: ${innerWidth} × ${innerHeight}\nTheme: ${TN[ST.theme]}`)},
    {n:'Keyboard Controls',a:keysHelp},
-   {n:'Restore Default Settings',a:()=>dlg('Restore all settings to their defaults?',['Yes','No'],i=>{if(i==0){Object.assign(ST,{theme:0,clock:0,sound:0,waves:0});apply();save();closeSub();dlg('Settings have been restored.')}},1)}]}]},
+   {n:'Restore Default Settings',a:()=>dlg('Restore all settings to their defaults?',['Yes','No'],i=>{if(i==0){Object.assign(ST,{theme:18,clock:0,sound:0,waves:0});apply();save();closeSub();dlg('Settings have been restored.')}},1)}]}]},
  ...SITE.sections.map(sec=>({n:sec.title,i:sec.icon||'folder',d:sec.select|0,it:(sec.items||[]).map(toItem)}))];
-C.forEach(c=>{if(!c.it.length)c.it.push({n:'No items yet',s:'Add items in the SITE list',i:'info',a:()=>dlg('Add items to this section in the SITE list at the top of index.html.')})});
+C.forEach(c=>{if(!c.it.length)c.it.push({n:'No items yet',s:'Add items in links.js',i:'info',a:()=>dlg('Add items to this section in links.js.')})});
 
 /* ---------- build ---------- */
 const xmb=$('#xmb'),stage=$('#stage'),subEl=$('#sub'),subl=$('#subl'),black=$('#black');
