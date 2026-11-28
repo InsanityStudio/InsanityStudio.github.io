@@ -40,8 +40,8 @@ window.SITE = {
     { title: 'Users', icon: 'user', select: 1, items: [
       { title: 'Turn Off System', desc: 'Turns off the system.', icon: 'power', action: 'off' },
       { title: 'InsanityStudio', desc: 'My GitHub profile', icon: 'img/github.svg', iconLight: 'img/github-dark.svg', fallbackIcon: 'branch', url: 'https://github.com/InsanityStudio' },
-      { title: '-InsanityGames-', desc: 'My main Scratch profile for games and stuff', icon: 'img/scratch.svg', fallbackIcon: 'puzzle', url: 'https://scratch.mit.edu/users/-InsanityGames-' },
-      { title: 'InsanityPlus', desc: 'My alt account on Scratch for test and beta projects', icon: 'img/scratch.svg', fallbackIcon: 'puzzle', url: 'https://scratch.mit.edu/users/InsanityPlus' },
+      { title: '-InsanityGames-', desc: 'My main Scratch profile for games and stuff', icon: 'img/scratch.svg', iconLight: 'img/scratch-dark.svg', fallbackIcon: 'puzzle', url: 'https://scratch.mit.edu/users/-InsanityGames-' },
+      { title: 'InsanityPlus', desc: 'My alt account on Scratch for test and beta projects', icon: 'img/scratch.svg', iconLight: 'img/scratch-dark.svg', fallbackIcon: 'puzzle', url: 'https://scratch.mit.edu/users/InsanityPlus' },
     ]},
     { settings: true },
     { title: 'Games', icon: 'game', items: [
