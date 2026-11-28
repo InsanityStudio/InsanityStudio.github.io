@@ -37,10 +37,10 @@ window.SITE = {
       { title: 'Pixel Pong', desc: 'Two-player pong for one keyboard', icon: 'game', url: 'https://github.com/your-username/pixel-pong' },
     ]},
     { title: 'Tools', icon: 'wrench', items: [
-      { title: 'Online Text Editor', desc: 'onlinetxt.pages.dev', icon: 'notepad', url: 'https://onlinetxt.pages.dev', repo: 'https://github.com/InsanityStudio/text' },
-      { title: 'TOLORS Quoter', desc: 'tolors.pages.dev', icon: 'search', url: 'https://tolors.pages.dev', repo: 'https://github.com/InsanityStudio/tolors' },
-      { title: 'Screleted', desc: 'screleted.pages.dev', icon: 'blocks', url: 'https://screleted.pages.dev', repo: 'https://github.com/InsanityStudio/screleted' },
-      { title: 'This Website', desc: 'This website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io' },
+      { title: 'Online Text Editor', desc: 'Self-explanatory', icon: 'notepad', url: 'https://onlinetxt.pages.dev', repo: 'https://github.com/InsanityStudio/text' },
+      { title: 'TOLORS Quoter', desc: 'Search and quote rejected Scratch suggestions', icon: 'search', url: 'https://tolors.pages.dev', repo: 'https://github.com/InsanityStudio/tolors' },
+      { title: 'Screleted', desc: 'View any Scratch profile', icon: 'blocks', url: 'https://screleted.pages.dev', repo: 'https://github.com/InsanityStudio/screleted' },
+      { title: 'This Website', desc: 'The source code for this website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io', repo: 'https://github.com/InsanityStudio/screleted' },
     ]},
     { title: 'Friends', icon: 'chat', items: [
       { title: 'Add a Friend', desc: 'Follow me on GitHub', icon: 'adduser', url: 'https://github.com/InsanityStudio' },
