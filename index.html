@@ -95,7 +95,7 @@ body.light{color:#1d2433;--f:url(#gld);--r:url(#rimd)}
 <div id="clk"><span id="time"></span></div>
 <div id="sub"><div id="subl"></div></div>
 <div id="dlg"><div class="band"><p id="dmsg"></p><div id="dbtn"></div></div></div>
-<div id="hint"><span class="kb"><kbd>← → ↑ ↓</kbd>Move</span><span class="kb"><kbd>Enter</kbd><kbd>Space</kbd>Select</span><span class="kb"><kbd>Esc</kbd>Back</span><span class="tc">Swipe to move · Tap to open · Swipe right to go back</span></div>
+<div id="hint"><span class="kb"><kbd>← → ↑ ↓</kbd>Move</span><span class="kb"><kbd>Enter</kbd><kbd>Space</kbd>Select</span><span class="kb"><kbd>Shift</kbd><kbd>Enter</kbd>Second link</span><span class="kb"><kbd>Esc</kbd>Back</span><span class="tc">Swipe to move · Tap to open · Swipe right to go back</span></div>
 <div id="black"><p>Tap, click or press any key to start</p></div>
 
 <script src="links.js"></script>
@@ -198,16 +198,13 @@ const sf=k=>{if(ST.sound!=0)return;const b=CUS[k]||(k=='cat'&&CUS.move);if(b&&AC
 
 /* ---------- links ---------- */
 function go(url,same){const a=document.createElement('a');a.href=url;if(!same){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove()}
-const toItem=x=>({n:x.title,s:x.desc||'',i:x.icon||'cube',repo:x.repo,
+const toItem=x=>x.action=='off'?{n:x.title,s:x.desc||'',i:x.icon||'power',a:()=>dlg('Turn off the system?',['Yes','No'],i=>{if(i==0)off(false)},1)}:({n:x.title,s:x.desc||'',i:x.icon||'cube',repo:x.repo,rs:x.sameTab,
   l:x.links?x.links.map(y=>({n:y.title,v:y.desc,a:y.url?()=>go(y.url,y.sameTab):null})):undefined,
   a:x.url?()=>go(x.url,x.sameTab):()=>dlg(x.message||x.desc||'Nothing here yet.')});
 
 /* ---------- menu data ---------- */
-const keysHelp=()=>dlg('← → switches section\n↑ ↓ moves through items\nEnter or Space opens    Esc goes back\nYou can also click, and use the mouse wheel.');
+const keysHelp=()=>dlg('← → switches section\n↑ ↓ moves through items\nEnter or Space opens    Shift+Enter opens the second link\nEsc goes back    Right-click also opens the second link\nYou can also click, and use the mouse wheel.');
 const C=[
- {n:'Users',i:'user',d:1,it:[
-  {n:'Turn Off System',s:'Turns off the system.',i:'power',a:()=>dlg('Turn off the system?',['Yes','No'],i=>{if(i==0)off(false)},1)},
-  {n:SITE.name,s:'View GitHub profile',i:'user',a:()=>go(SITE.github)}]},
  {n:'Settings',i:'toolbox',d:0,it:[
   {n:'Theme Settings',s:'Changes the background colour and waves.',i:'palette',o:{k:'theme',v:TN}},
   {n:'Display Settings',s:'Sets the background animation.',i:'display',o:{k:'waves',v:['Animated Waves','Still Waves']}},
@@ -217,10 +214,12 @@ const C=[
   {n:'Date and Time Settings',s:'Sets the clock format.',i:'clock',o:{k:'clock',v:['12-Hour Clock','24-Hour Clock']}},
   {n:'Power Save Settings',s:'Turns off the display.',i:'power',l:[{n:'Turn Off Display Now',a:()=>off(true)}]},
   {n:'System Settings',s:'Information, controls and defaults.',i:'cube',l:[
-   {n:'System Information',a:()=>dlg(`XMB Web\nOwner: ${SITE.name}\nScreen: ${innerWidth} × ${innerHeight}\nTheme: ${TN[ST.theme]}`)},
+   {n:'System Information',a:()=>dlg(`${document.title}\nOwner: ${SITE.name}\nScreen: ${innerWidth} × ${innerHeight}\nTheme: ${TN[ST.theme]}`)},
    {n:'Keyboard Controls',a:keysHelp},
    {n:'Restore Default Settings',a:()=>dlg('Restore all settings to their defaults?',['Yes','No'],i=>{if(i==0){Object.assign(ST,{theme:18,clock:0,sound:0,waves:0});apply();save();closeSub();dlg('Settings have been restored.')}},1)}]}]},
- ...SITE.sections.map(sec=>({n:sec.title,i:sec.icon||'folder',d:sec.select|0,it:(sec.items||[]).map(toItem)}))];
+];
+const SEC=SITE.sections.map(sec=>({n:sec.title,i:sec.icon||'folder',d:sec.select|0,it:(sec.items||[]).map(toItem)}));
+C.splice(0,0,...SEC.slice(0,1));C.push(...SEC.slice(1));
 C.forEach(c=>{if(!c.it.length)c.it.push({n:'No items yet',s:'Add items in links.js',i:'info',a:()=>dlg('Add items to this section in links.js.')})});
 
 /* ---------- build ---------- */
@@ -267,7 +266,8 @@ function key(k){
     if(k=='left'&&D.i>0){D.i--;sf('move');renderD()}else if(k=='right'&&D.i<D.btns.length-1){D.i++;sf('move');renderD()}
     else if(k=='ok'){sf('ok');closeD(D.i)}else if(k=='back'){sf('back');closeD(-1)}}}
 const KM={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'ok',' ':'ok',Escape:'back',Backspace:'back'};
-addEventListener('keydown',e=>{const k=KM[e.key];if(!k){if(mode=='off'&&!e.metaKey&&!e.ctrlKey)wake();return}e.preventDefault();ac();key(k)});
+function openRepo(){const x=C[ci].it[S()];if(x&&x.repo){sf('ok');go(x.repo,x.rs)}else sf('no')}
+addEventListener('keydown',e=>{if(e.key=='Enter'&&e.shiftKey&&mode=='xmb'){e.preventDefault();ac();return openRepo()}const k=KM[e.key];if(!k){if(mode=='off'&&!e.metaKey&&!e.ctrlKey)wake();return}e.preventDefault();ac();key(k)});
 black.addEventListener('click',()=>{ac();wake()});
 let swiped=0;
 xmb.addEventListener('click',e=>{if(Date.now()-swiped<350)return;const c=e.target.closest('.cat'),it=e.target.closest('.it');
@@ -277,9 +277,9 @@ xmb.addEventListener('click',e=>{if(Date.now()-swiped<350)return;const c=e.targe
   else if(it){const j=+it.dataset.j;if(j==S())open(C[ci].it[j]);else{setS(j);sf('move');render()}}});
 subl.addEventListener('click',e=>{if(Date.now()-swiped<350)return;const o=e.target.closest('.so');if(!o||!sub)return;const i=+o.dataset.i;if(i==sub.idx)sub.pick(i);else{sub.idx=i;sf('move');renderSub()}});
 $('#dbtn').addEventListener('click',e=>{const b=e.target.closest('span');if(b&&D){sf('ok');closeD(+b.dataset.i)}});
-xmb.addEventListener('contextmenu',e=>{const it=e.target.closest('.it');if(!it||mode!='xmb')return;const x=C[ci].it[+it.dataset.j];if(!x||!x.repo)return;e.preventDefault();setS(+it.dataset.j);render();sf('ok');go(x.repo)});
+xmb.addEventListener('contextmenu',e=>{const it=e.target.closest('.it');if(!it||mode!='xmb')return;const x=C[ci].it[+it.dataset.j];if(!x||!x.repo)return;e.preventDefault();setS(+it.dataset.j);render();sf('ok');go(x.repo,x.rs)});
 let lp=0;xmb.addEventListener('touchstart',e=>{const it=e.target.closest('.it');clearTimeout(lp);if(!it||mode!='xmb')return;const x=C[ci].it[+it.dataset.j];if(!x||!x.repo)return;
-  lp=setTimeout(()=>{swiped=Date.now()+400;setS(+it.dataset.j);render();sf('ok');go(x.repo)},600)},{passive:true});
+  lp=setTimeout(()=>{swiped=Date.now()+400;setS(+it.dataset.j);render();sf('ok');go(x.repo,x.rs)},600)},{passive:true});
 ['touchend','touchmove','touchcancel'].forEach(t=>xmb.addEventListener(t,()=>clearTimeout(lp),{passive:true}));
 let tx0=0,ty0=0;
 addEventListener('touchstart',e=>{const t=e.touches[0];tx0=t.clientX;ty0=t.clientY;ac()},{passive:true});
