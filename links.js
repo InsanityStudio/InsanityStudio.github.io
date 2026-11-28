@@ -60,6 +60,11 @@ window.SITE = {
       { title: 'Astronomical FOUR (april fools)', desc: 'Play on Scratch', icon: 'game', url: 'https://scratch.mit.edu/projects/483436498' },
       { title: 'Astronomical IV (demo)', desc: 'Play on Scratch', icon: 'game', url: 'https://scratch.mit.edu/projects/736683945' },
     ]},
+    { title: 'The Agent', icon: 'search', items: [
+      { title: 'The Agent 3', desc: 'Play on itch.io', icon: 'img/the-agent-3.svg', iconPlain: true, fallbackIcon: 'disc', url: 'https://itsenderium.itch.io/the-agent-3', repo: 'https://scratch.mit.edu/projects/790498978' },
+      { title: 'The Agent 2', desc: 'Play on Scratch', icon: 'img/the-agent-2.svg', iconPlain: true, fallbackIcon: 'disc', url: 'https://scratch.mit.edu/projects/546022269' },
+      { title: 'The Agent', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/417601862' },
+    ]},
     { title: 'More Games', icon: 'game', items: [
       { title: 'Starfield Run', desc: 'Side-scrolling space shooter in the browser', icon: 'disc', url: 'https://your-username.github.io/starfield-run', repo: 'https://github.com/your-username/starfield-run' },
       { title: 'Block Drop', desc: 'Falling-block puzzle game', icon: 'disc', url: 'https://your-username.github.io/block-drop', repo: 'https://github.com/your-username/block-drop' },
