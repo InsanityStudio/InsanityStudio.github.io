@@ -137,8 +137,8 @@ search:'<path d="M14.4 16.4l2-2 5.3 5.3a1.4 1.4 0 0 1-2 2z"/><circle cx="9.8" cy
 blocks:'<path d="M2.5 3.5h5.2l1.2 1.4h3.2l1.2-1.4h8.2v6.5h-8.2l-1.2 1.4H8.9l-1.2-1.4H2.5z"/><path d="M2.5 12.5h5.2l1.2 1.4h3.2l1.2-1.4h5.2v6.5h-5.2l-1.2 1.4H8.9l-1.2-1.4H2.5z"/><path class="ks" d="M5.5 6.8h6M5.5 15.8h4"/>',
 branch:'<path class="s" d="M7 7.5v9M7 14.5c0-3.4 2.2-5 5.6-5h1.6"/><circle cx="7" cy="5.2" r="2.8"/><circle cx="7" cy="18.8" r="2.8"/><circle cx="17.2" cy="9.5" r="2.8"/>',
 puzzle:'<path d="M4 6h4a2.2 2.2 0 1 1 4 0h4v4a2.2 2.2 0 1 1 0 4v4h-4a2.2 2.2 0 1 1-4 0H4v-4a2.2 2.2 0 1 1 0-4z"/>',
-astro:'<rect x="2" y="2" width="20" height="20" rx="3.4"/><path class="ks" d="M8.78 8.4v1.86M15.22 8.4v1.86" style="stroke-width:2.2"/>',
-astro5:'<path d="M9.18 20.49l-7.18 -16.98h6.17l5.84 14.33h-3.68l6.02 -14.33h5.65l-7.20 16.98z"/><path d="M5.18 11.04l-3.18 -7.53h6.17l3.22 7.90l1.64 0.02l3.33 -7.92h5.65l-3.50 8.25z" style="fill:rgba(255,255,255,.28);stroke:rgba(255,255,255,.95);stroke-width:.9"/>',
+astro:'<rect x="2" y="2" width="20" height="20" rx="3.4"/><rect class="k" x="8" y="7.6" width="1.6" height="3.4" rx=".8" style="stroke:rgba(255,255,255,.95);stroke-width:.7"/><rect class="k" x="14.4" y="7.6" width="1.6" height="3.4" rx=".8" style="stroke:rgba(255,255,255,.95);stroke-width:.7"/>',
+astro5:'<path d="M2 3.51H8.17L11.72 12.21 15.37 3.51H21.02L13.82 20.49H9.18Z"/><path d="M2.3 3.8H8L11.2 11.3H5.4ZM15.55 3.8H20.6L17.6 11.3H12.3Z" style="fill:rgba(255,255,255,.3);stroke:none"/>',
 mail:'<rect x="2" y="5" width="20" height="14.5" rx="1.6"/><path class="ks" d="M2.8 6.2l9.2 7.2 9.2-7.2"/>'};
 const g=k=>`<svg class="g" viewBox="0 0 24 24">${I[k]||I.cube}</svg>`;
 const icon=(k,fb,kl)=>k&&!I[k]&&/[./]/.test(k)?`<div class="th${/\.svg($|\?)/i.test(k)?' logo':''}"><img src="${esc(k)}"${kl?` data-dark="${esc(k)}" data-light="${esc(kl)}"`:''} alt="" data-fb="${esc(fb&&I[fb]?fb:'cube')}"></div>`:g(k);
