@@ -291,11 +291,11 @@ addEventListener('touchstart',e=>{const t=e.touches[0];tx0=t.clientX;ty0=t.clien
 addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0,ax=Math.abs(dx),ay=Math.abs(dy);if(Math.max(ax,ay)<28||mode=='dlg')return;swiped=Date.now();
   if(mode=='off')return wake();
   if(ax>ay){if(mode=='sub'){if(dx>0){sf('back');closeSub()}}else key(dx<0?'right':'left')}
-  else{const n=Math.max(1,Math.min(8,Math.round(ay/(53*SC))));for(let i=0;i<n;i++)key(dy<0?'down':'up')}},{passive:true});
-let wy=0,wx=0,wt=0;addEventListener('wheel',e=>{if(mode!='xmb'&&mode!='sub')return;const now=Date.now();if(now-wt>220){wy=0;wx=0}wt=now;
+  else{const n=Math.max(1,Math.min(4,Math.round(ay/(90*SC))));for(let i=0;i<n;i++)key(dy<0?'down':'up')}},{passive:true});
+let wy=0,wx=0,wt=0,ws=0;addEventListener('wheel',e=>{if(mode!='xmb'&&mode!='sub')return;const now=Date.now();if(now-wt>220){wy=0;wx=0}wt=now;
   const m=e.deltaMode==1?40:e.deltaMode==2?400:1;wy+=e.deltaY*m;wx+=e.deltaX*m;
   if(mode=='xmb'&&Math.abs(wx)>90&&Math.abs(wx)>Math.abs(wy)){key(wx>0?'right':'left');wx=0;wy=0;return}
-  let n=0;while(Math.abs(wy)>=45&&n<6){key(wy>0?'down':'up');wy-=Math.sign(wy)*45;n++}},{passive:true});
+  if(Math.abs(wy)>=110&&now-ws>=90){key(wy>0?'down':'up');wy=0;ws=now}},{passive:true});
 
 /* ---------- background (WebGL, with a 2D fallback) ---------- */
 let cv=$('#bg'),cx=null,G=null,W=0,H=0,dpr=1,dirty=true,Q=matchMedia('(pointer:coarse)').matches?.75:1;
