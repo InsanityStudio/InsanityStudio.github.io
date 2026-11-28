@@ -139,7 +139,7 @@ branch:'<path class="s" d="M7 7.5v9M7 14.5c0-3.4 2.2-5 5.6-5h1.6"/><circle cx="7
 puzzle:'<path d="M4 6h4a2.2 2.2 0 1 1 4 0h4v4a2.2 2.2 0 1 1 0 4v4h-4a2.2 2.2 0 1 1-4 0H4v-4a2.2 2.2 0 1 1 0-4z"/>',
 mail:'<rect x="2" y="5" width="20" height="14.5" rx="1.6"/><path class="ks" d="M2.8 6.2l9.2 7.2 9.2-7.2"/>'};
 const g=k=>`<svg class="g" viewBox="0 0 24 24">${I[k]||I.cube}</svg>`;
-const icon=(k,fb)=>k&&!I[k]&&/[./]/.test(k)?`<div class="th${/\.svg($|\?)/i.test(k)?' logo':''}"><img src="${esc(k)}" alt="" data-fb="${esc(fb&&I[fb]?fb:'cube')}"></div>`:g(k);
+const icon=(k,fb,kl)=>k&&!I[k]&&/[./]/.test(k)?`<div class="th${/\.svg($|\?)/i.test(k)?' logo':''}"><img src="${esc(k)}"${kl?` data-dark="${esc(k)}" data-light="${esc(kl)}"`:''} alt="" data-fb="${esc(fb&&I[fb]?fb:'cube')}"></div>`:g(k);
 let ST={theme:18,clock:0,sound:0,waves:0,c:2,sel:{}};
 try{Object.assign(ST,JSON.parse(localStorage.getItem('xmbweb')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('xmbweb',JSON.stringify(ST))}catch(e){}};
@@ -201,7 +201,7 @@ const sf=k=>{if(ST.sound!=0)return;const b=CUS[k]||(k=='cat'&&CUS.move);if(b&&AC
 
 /* ---------- links ---------- */
 function go(url,same){const a=document.createElement('a');a.href=url;if(!same){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove()}
-const toItem=x=>x.action=='off'?{n:x.title,s:x.desc||'',i:x.icon||'power',a:()=>dlg('Turn off the system?',['Yes','No'],i=>{if(i==0)off(false)},1)}:({n:x.title,s:x.desc||'',i:x.icon||'cube',fb:x.fallbackIcon,repo:x.repo,rs:x.sameTab,
+const toItem=x=>x.action=='off'?{n:x.title,s:x.desc||'',i:x.icon||'power',a:()=>dlg('Turn off the system?',['Yes','No'],i=>{if(i==0)off(false)},1)}:({n:x.title,s:x.desc||'',i:x.icon||'cube',fb:x.fallbackIcon,il:x.iconLight,repo:x.repo,rs:x.sameTab,
   l:x.links?x.links.map(y=>({n:y.title,v:y.desc,a:y.url?()=>go(y.url,y.sameTab):null})):undefined,
   a:x.url?()=>go(x.url,x.sameTab):()=>dlg(x.message||x.desc||'Nothing here yet.')});
 
@@ -228,7 +228,7 @@ C.forEach(c=>{if(!c.it.length)c.it.push({n:'No items yet',s:'Add items in links.
 /* ---------- build ---------- */
 const xmb=$('#xmb'),stage=$('#stage'),subEl=$('#sub'),subl=$('#subl'),black=$('#black');
 let ci=Math.min(ST.c|0,C.length-1);
-xmb.innerHTML=C.map((c,i)=>`<div class="cat" data-c="${i}">${icon(c.i)}<b>${esc(c.n)}</b></div>`).join('')+C.map((c,i)=>`<div class="list" data-l="${i}">${c.it.map((it,j)=>`<div class="it" data-j="${j}"><div class="ic">${icon(it.i,it.fb)}</div><div class="tx"><div class="t">${esc(it.n)}</div><div class="d">${esc(it.s)}</div></div></div>`).join('')}</div>`).join('');
+xmb.innerHTML=C.map((c,i)=>`<div class="cat" data-c="${i}">${icon(c.i)}<b>${esc(c.n)}</b></div>`).join('')+C.map((c,i)=>`<div class="list" data-l="${i}">${c.it.map((it,j)=>`<div class="it" data-j="${j}"><div class="ic">${icon(it.i,it.fb,it.il)}</div><div class="tx"><div class="t">${esc(it.n)}</div><div class="d">${esc(it.s)}</div></div></div>`).join('')}</div>`).join('');
 const catEls=[...xmb.querySelectorAll('.cat')],listEls=[...xmb.querySelectorAll('.list')];
 C.forEach((c,i)=>c.it.forEach((it,j)=>it.el=listEls[i].children[j]));
 xmb.querySelectorAll('.th img').forEach(im=>{const swap=()=>im.parentNode.outerHTML=g(im.dataset.fb);if(im.complete&&!im.naturalWidth)swap();else im.addEventListener('error',swap)});
@@ -376,7 +376,7 @@ function loop(ts){if(ST.waves==0){render2(ts/1000);const dt=ts-lastTs;lastTs=ts;
 function tick(){const d=new Date(),m=String(d.getMinutes()).padStart(2,'0');const tm=ST.clock==1?`${String(d.getHours()).padStart(2,'0')}:${m}`:`${d.getHours()%12||12}:${m} ${d.getHours()<12?'AM':'PM'}`;
   $('#time').textContent=`${d.getMonth()+1}/${d.getDate()}  ${tm}`}
 $('#clk').insertAdjacentHTML('beforeend',g('clock'));
-function apply(){T=themeDef();document.body.classList.toggle('light',!!T.light);glTheme();dirty=true;tick()}
+function apply(){T=themeDef();document.body.classList.toggle('light',!!T.light);document.querySelectorAll('img[data-light]').forEach(im=>{const v=T.light?im.dataset.light:im.dataset.dark;if(im.getAttribute('src')!=v)im.src=v});glTheme();dirty=true;tick()}
 /* ---------- user font ---------- */
 let userFont=null;
 function useFont(buf,name,persist){const ff=new FontFace('XMBUser',buf);return ff.load().then(f=>{if(userFont)document.fonts.delete(userFont);document.fonts.add(f);userFont=f;
