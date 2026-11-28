@@ -17,8 +17,11 @@
                e.g. "Play" and "Source code"               (optional)
      message – text shown in a pop-up if there is no url or links (optional)
      sameTab – true to open the link in the same tab       (optional)
+     repo    – a second link opened by right-click (or long-press on phones),
+               e.g. the GitHub repo behind a site            (optional)
 
    Built-in icons: game, disc, wrench, toolbox, code, terminal, repo, folder,
+   notepad, search, blocks,
    globe, link, star, user, adduser, chat, mail, info, cube, palette, clock,
    download, display, keyboard, power, speaker, font
    ===================================================================== */
@@ -35,9 +38,9 @@ window.SITE = {
     ]},
     { title: 'Tools', icon: 'wrench', items: [
       { title: 'XMB Web', desc: 'This website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io' },
-      { title: 'JSON Formatter', desc: 'Pretty-prints and checks JSON', icon: 'terminal', url: 'https://github.com/your-username/json-formatter' },
-      { title: 'Colour Picker', desc: 'Pick colours and copy hex codes', icon: 'palette', url: 'https://github.com/your-username/colour-picker' },
-      { title: 'Dotfiles', desc: 'My editor and shell setup', icon: 'folder', url: 'https://github.com/your-username/dotfiles' },
+      { title: 'Online Text Editor', desc: 'onlinetxt.pages.dev', icon: 'notepad', url: 'https://onlinetxt.pages.dev', repo: 'https://github.com/InsanityStudio/text' },
+      { title: 'TOLORS Quoter', desc: 'tolors.pages.dev', icon: 'search', url: 'https://tolors.pages.dev', repo: 'https://github.com/InsanityStudio/tolors' },
+      { title: 'Screleted', desc: 'screleted.pages.dev', icon: 'blocks', url: 'https://screleted.pages.dev', repo: 'https://github.com/InsanityStudio/screleted' },
     ]},
     { title: 'Friends', icon: 'chat', items: [
       { title: 'Add a Friend', desc: 'Follow me on GitHub', icon: 'adduser', url: 'https://github.com/InsanityStudio' },
