@@ -36,7 +36,9 @@ window.SITE = {
   sections: [
     { title: 'Users', icon: 'user', select: 1, items: [
       { title: 'Turn Off System', desc: 'Turns off the system.', icon: 'power', action: 'off' },
-      { title: 'InsanityStudio', desc: 'View GitHub profile', icon: 'user', url: 'https://github.com/InsanityStudio' },
+      { title: 'InsanityStudio', desc: 'My GitHub profile', icon: 'user', url: 'https://github.com/InsanityStudio' },
+      { title: '-InsanityGames-', desc: 'My main Scratch profile for games and stuff', icon: 'user', url: 'https://scratch.mit.edu/users/-InsanityGames-' },
+      { title: 'InsanityPlus', desc: 'My alt account on Scratch for test and beta projects', icon: 'user', url: 'https://scratch.mit.edu/users/InsanityPlus' },
     ]},
     { settings: true },
     { title: 'Games', icon: 'game', items: [
