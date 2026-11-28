@@ -44,16 +44,24 @@ window.SITE = {
       { title: 'InsanityPlus', desc: 'My alt account on Scratch for test and beta projects', icon: 'img/scratch.svg', iconLight: 'img/scratch-dark.svg', fallbackIcon: 'puzzle', url: 'https://scratch.mit.edu/users/InsanityPlus' },
     ]},
     { settings: true },
-    { title: 'Games', icon: 'game', items: [
-      { title: 'Starfield Run', desc: 'Side-scrolling space shooter in the browser', icon: 'disc', url: 'https://your-username.github.io/starfield-run', repo: 'https://github.com/your-username/starfield-run' },
-      { title: 'Block Drop', desc: 'Falling-block puzzle game', icon: 'disc', url: 'https://your-username.github.io/block-drop', repo: 'https://github.com/your-username/block-drop' },
-      { title: 'Pixel Pong', desc: 'Two-player pong for one keyboard', icon: 'game', url: 'https://your-username.github.io/pixel-pong', repo: 'https://github.com/your-username/pixel-pong' },
-    ]},
     { title: 'Tools', icon: 'wrench', items: [
       { title: 'Online Text Editor', desc: 'Self-explanatory', icon: 'notepad', url: 'https://onlinetxt.pages.dev', repo: 'https://github.com/InsanityStudio/text' },
       { title: 'TOLORS Quoter', desc: 'Search and quote rejected Scratch suggestions', icon: 'search', url: 'https://tolors.pages.dev', repo: 'https://github.com/InsanityStudio/tolors' },
       { title: 'Screleted', desc: 'View any Scratch profile', icon: 'blocks', url: 'https://screleted.pages.dev', repo: 'https://github.com/InsanityStudio/screleted' },
       { title: 'This Website', desc: 'The source code for this website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io', repo: 'https://github.com/InsanityStudio/screleted' },
+    ]},
+    { title: 'Astronomical', icon: 'star', items: [
+      { title: 'Astronomical V', desc: 'Play on itch.io', icon: 'disc', url: 'https://itsenderium.itch.io/astronomical-v', repo: 'https://scratch.mit.edu/projects/863738897' },
+      { title: 'Astronomical the Third', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/470794921' },
+      { title: 'Astronomical the Sequel', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/406633235' },
+      { title: 'Astronomical', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/971366506' },
+      { title: 'Astronomical FOUR (april fools)', desc: 'Play on Scratch', icon: 'game', url: 'https://scratch.mit.edu/projects/483436498' },
+      { title: 'Astronomical IV (demo)', desc: 'Play on Scratch', icon: 'game', url: 'https://scratch.mit.edu/projects/736683945' },
+    ]},
+    { title: 'More Games', icon: 'game', items: [
+      { title: 'Starfield Run', desc: 'Side-scrolling space shooter in the browser', icon: 'disc', url: 'https://your-username.github.io/starfield-run', repo: 'https://github.com/your-username/starfield-run' },
+      { title: 'Block Drop', desc: 'Falling-block puzzle game', icon: 'disc', url: 'https://your-username.github.io/block-drop', repo: 'https://github.com/your-username/block-drop' },
+      { title: 'Pixel Pong', desc: 'Two-player pong for one keyboard', icon: 'game', url: 'https://your-username.github.io/pixel-pong', repo: 'https://github.com/your-username/pixel-pong' },
     ]},
   ]
 };
