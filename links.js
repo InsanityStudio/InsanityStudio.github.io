@@ -28,7 +28,7 @@
      action  – 'off' makes the item turn the system off             (optional)
 
    Built-in icons: game, disc, wrench, toolbox, code, terminal, repo, folder,
-   notepad, search, blocks, globe, link, star, user, adduser, chat, mail,
+   notepad, search, blocks, branch (GitHub profiles), puzzle (Scratch profiles), globe, link, star, user, adduser, chat, mail,
    info, cube, palette, clock, download, display, keyboard, power, speaker, font
    ===================================================================== */
 window.SITE = {
@@ -36,9 +36,9 @@ window.SITE = {
   sections: [
     { title: 'Users', icon: 'user', select: 1, items: [
       { title: 'Turn Off System', desc: 'Turns off the system.', icon: 'power', action: 'off' },
-      { title: 'InsanityStudio', desc: 'My GitHub profile', icon: 'user', url: 'https://github.com/InsanityStudio' },
-      { title: '-InsanityGames-', desc: 'My main Scratch profile for games and stuff', icon: 'user', url: 'https://scratch.mit.edu/users/-InsanityGames-' },
-      { title: 'InsanityPlus', desc: 'My alt account on Scratch for test and beta projects', icon: 'user', url: 'https://scratch.mit.edu/users/InsanityPlus' },
+      { title: 'InsanityStudio', desc: 'My GitHub profile', icon: 'branch', url: 'https://github.com/InsanityStudio' },
+      { title: '-InsanityGames-', desc: 'My main Scratch profile for games and stuff', icon: 'puzzle', url: 'https://scratch.mit.edu/users/-InsanityGames-' },
+      { title: 'InsanityPlus', desc: 'My alt account on Scratch for test and beta projects', icon: 'puzzle', url: 'https://scratch.mit.edu/users/InsanityPlus' },
     ]},
     { settings: true },
     { title: 'Games', icon: 'game', items: [
