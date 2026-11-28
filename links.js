@@ -2,13 +2,21 @@
    LINKS FOR YOUR SITE  (this is the only file you need to edit)
 
    name     – your name, shown in System Information
-   sections – each one is a column on the bar, in order.
-              Settings is added automatically after the first column.
-              title  : column name           icon   : built-in icon name (list below)
+   sections – the COLUMNS on the bar, left to right. Add, remove or
+              reorder them freely. Each column has:
+              title  : column name
+              icon   : built-in icon name (list below) or an image path/URL
               select : which item starts selected (0 = first, optional)
-              items  : the entries in that column
+              items  : the ROWS in that column (see below)
+              The line { settings: true } marks where the Settings column
+              goes; move it to reorder, or give it a title/icon to rename it.
 
-   Every item works the same way, in every column:
+   To add a column, copy this and change it:
+     { title: 'Music', icon: 'speaker', items: [
+       { title: 'My Song', desc: 'A short tune', icon: 'disc', url: 'https://...', repo: 'https://...' },
+     ]},
+
+   Every ROW (item) works the same way, in every column:
      title   – the text in the list                                (required)
      desc    – small line under the title when selected            (optional)
      icon    – built-in icon name OR an image path/URL, e.g. "img/mygame.png"
@@ -30,6 +38,7 @@ window.SITE = {
       { title: 'Turn Off System', desc: 'Turns off the system.', icon: 'power', action: 'off' },
       { title: 'InsanityStudio', desc: 'View GitHub profile', icon: 'user', url: 'https://github.com/InsanityStudio' },
     ]},
+    { settings: true },
     { title: 'Games', icon: 'game', items: [
       { title: 'Starfield Run', desc: 'Side-scrolling space shooter in the browser', icon: 'disc', url: 'https://your-username.github.io/starfield-run', repo: 'https://github.com/your-username/starfield-run' },
       { title: 'Block Drop', desc: 'Falling-block puzzle game', icon: 'disc', url: 'https://your-username.github.io/block-drop', repo: 'https://github.com/your-username/block-drop' },

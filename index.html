@@ -25,6 +25,7 @@ svg.g .ks{fill:none;stroke:rgba(255,255,255,.92);stroke-width:1.6;stroke-linecap
 .cat{position:absolute;left:0;top:0;width:150px;height:80px;margin:-40px 0 0 -75px;display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--e),opacity .3s}
 .cat svg{width:72px;height:72px;opacity:.6;transform:scale(.74);transition:transform .3s var(--e),opacity .3s}
 .cat.on svg{opacity:1;transform:none}
+.cat .th{width:72px;height:72px;opacity:.6;transform:scale(.74)}.cat.on .th{opacity:1;transform:none}
 .cat b{position:absolute;top:80px;left:0;right:0;text-align:center;font-weight:400;font-size:16px;opacity:0;transition:opacity .3s;text-shadow:0 0 8px rgba(255,255,255,.5)}
 .cat.on b{opacity:1}
 .list{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .3s var(--e),transform .3s var(--e)}
@@ -95,7 +96,6 @@ body.light{color:#1d2433;--f:url(#gld);--r:url(#rimd)}
 <div id="clk"><span id="time"></span></div>
 <div id="sub"><div id="subl"></div></div>
 <div id="dlg"><div class="band"><p id="dmsg"></p><div id="dbtn"></div></div></div>
-<div id="hint"><span class="kb"><kbd>← → ↑ ↓</kbd>Move</span><span class="kb"><kbd>Enter</kbd><kbd>Space</kbd>Select</span><span class="kb"><kbd>Shift</kbd><kbd>Enter</kbd>Second link</span><span class="kb"><kbd>Esc</kbd>Back</span><span class="tc">Swipe to move · Tap to open · Swipe right to go back</span></div>
 <div id="black"><p>Tap, click or press any key to start</p></div>
 
 <script src="links.js"></script>
@@ -218,14 +218,14 @@ const C=[
    {n:'Keyboard Controls',a:keysHelp},
    {n:'Restore Default Settings',a:()=>dlg('Restore all settings to their defaults?',['Yes','No'],i=>{if(i==0){Object.assign(ST,{theme:18,clock:0,sound:0,waves:0});apply();save();closeSub();dlg('Settings have been restored.')}},1)}]}]},
 ];
-const SEC=SITE.sections.map(sec=>({n:sec.title,i:sec.icon||'folder',d:sec.select|0,it:(sec.items||[]).map(toItem)}));
-C.splice(0,0,...SEC.slice(0,1));C.push(...SEC.slice(1));
+const SETC=C.pop();if(!SITE.sections.some(x=>x.settings))SITE.sections.splice(1,0,{settings:true});
+for(const sec of SITE.sections){if(sec.settings){if(sec.title)SETC.n=sec.title;if(sec.icon)SETC.i=sec.icon;C.push(SETC)}else C.push({n:sec.title||'',i:sec.icon||'folder',d:sec.select|0,it:(sec.items||[]).map(toItem)})}
 C.forEach(c=>{if(!c.it.length)c.it.push({n:'No items yet',s:'Add items in links.js',i:'info',a:()=>dlg('Add items to this section in links.js.')})});
 
 /* ---------- build ---------- */
 const xmb=$('#xmb'),stage=$('#stage'),subEl=$('#sub'),subl=$('#subl'),black=$('#black');
 let ci=Math.min(ST.c|0,C.length-1);
-xmb.innerHTML=C.map((c,i)=>`<div class="cat" data-c="${i}">${g(c.i)}<b>${esc(c.n)}</b></div>`).join('')+C.map((c,i)=>`<div class="list" data-l="${i}">${c.it.map((it,j)=>`<div class="it" data-j="${j}"><div class="ic">${icon(it.i)}</div><div class="tx"><div class="t">${esc(it.n)}</div><div class="d">${esc(it.s)}</div></div></div>`).join('')}</div>`).join('');
+xmb.innerHTML=C.map((c,i)=>`<div class="cat" data-c="${i}">${icon(c.i)}<b>${esc(c.n)}</b></div>`).join('')+C.map((c,i)=>`<div class="list" data-l="${i}">${c.it.map((it,j)=>`<div class="it" data-j="${j}"><div class="ic">${icon(it.i)}</div><div class="tx"><div class="t">${esc(it.n)}</div><div class="d">${esc(it.s)}</div></div></div>`).join('')}</div>`).join('');
 const catEls=[...xmb.querySelectorAll('.cat')],listEls=[...xmb.querySelectorAll('.list')];
 C.forEach((c,i)=>c.it.forEach((it,j)=>it.el=listEls[i].children[j]));
 const S=()=>Math.min(ST.sel[ci]??C[ci].d,C[ci].it.length-1),setS=v=>{ST.sel[ci]=v};
