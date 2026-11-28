@@ -20,6 +20,8 @@
      title   – the text in the list                                (required)
      desc    – small line under the title when selected            (optional)
      icon    – built-in icon name OR an image path/URL, e.g. "img/mygame.png"
+               (.svg images are shown whole in a square tile, good for logos)
+     fallbackIcon – built-in icon used if the image file is missing (optional)
      url     – LEFT-CLICK link: opened by click, tap, Enter or Space (optional)
      repo    – RIGHT-CLICK link: opened by right-click, long-press on
                phones, or Shift+Enter on a keyboard                 (optional)
@@ -36,9 +38,9 @@ window.SITE = {
   sections: [
     { title: 'Users', icon: 'user', select: 1, items: [
       { title: 'Turn Off System', desc: 'Turns off the system.', icon: 'power', action: 'off' },
-      { title: 'InsanityStudio', desc: 'My GitHub profile', icon: 'branch', url: 'https://github.com/InsanityStudio' },
-      { title: '-InsanityGames-', desc: 'My main Scratch profile for games and stuff', icon: 'puzzle', url: 'https://scratch.mit.edu/users/-InsanityGames-' },
-      { title: 'InsanityPlus', desc: 'My alt account on Scratch for test and beta projects', icon: 'puzzle', url: 'https://scratch.mit.edu/users/InsanityPlus' },
+      { title: 'InsanityStudio', desc: 'My GitHub profile', icon: 'img/github.svg', fallbackIcon: 'branch', url: 'https://github.com/InsanityStudio' },
+      { title: '-InsanityGames-', desc: 'My main Scratch profile for games and stuff', icon: 'img/scratch.svg', fallbackIcon: 'puzzle', url: 'https://scratch.mit.edu/users/-InsanityGames-' },
+      { title: 'InsanityPlus', desc: 'My alt account on Scratch for test and beta projects', icon: 'img/scratch.svg', fallbackIcon: 'puzzle', url: 'https://scratch.mit.edu/users/InsanityPlus' },
     ]},
     { settings: true },
     { title: 'Games', icon: 'game', items: [
