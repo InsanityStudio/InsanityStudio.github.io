@@ -37,10 +37,10 @@ window.SITE = {
       { title: 'Pixel Pong', desc: 'Two-player pong for one keyboard', icon: 'game', url: 'https://github.com/your-username/pixel-pong' },
     ]},
     { title: 'Tools', icon: 'wrench', items: [
-      { title: 'XMB Web', desc: 'This website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io' },
       { title: 'Online Text Editor', desc: 'onlinetxt.pages.dev', icon: 'notepad', url: 'https://onlinetxt.pages.dev', repo: 'https://github.com/InsanityStudio/text' },
       { title: 'TOLORS Quoter', desc: 'tolors.pages.dev', icon: 'search', url: 'https://tolors.pages.dev', repo: 'https://github.com/InsanityStudio/tolors' },
       { title: 'Screleted', desc: 'screleted.pages.dev', icon: 'blocks', url: 'https://screleted.pages.dev', repo: 'https://github.com/InsanityStudio/screleted' },
+      { title: 'This Website', desc: 'This website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io' },
     ]},
     { title: 'Friends', icon: 'chat', items: [
       { title: 'Add a Friend', desc: 'Follow me on GitHub', icon: 'adduser', url: 'https://github.com/InsanityStudio' },
