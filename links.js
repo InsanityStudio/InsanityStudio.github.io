@@ -54,7 +54,7 @@ window.SITE = {
       { title: 'This Website', desc: 'The source code for this website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io', repo: 'https://github.com/InsanityStudio/screleted' },
     ]},
     { title: 'Astronomical', icon: 'astro', items: [
-      { title: 'Astronomical V', desc: 'Play on itch.io', icon: 'img/astronomical-v.svg', iconPlain: true, fallbackIcon: 'astro5', url: 'https://itsenderium.itch.io/astronomical-v', repo: 'https://scratch.mit.edu/projects/863738897' },
+      { title: 'Astronomical V', desc: 'Play on itch.io or Scratch', icon: 'img/astronomical-v.svg', iconPlain: true, fallbackIcon: 'astro5', url: 'https://itsenderium.itch.io/astronomical-v', repo: 'https://scratch.mit.edu/projects/863738897' },
       { title: 'Astronomical the Third', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/470794921' },
       { title: 'Astronomical the Sequel', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/406633235' },
       { title: 'Astronomical', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/971366506' },
@@ -62,7 +62,7 @@ window.SITE = {
       { title: 'Astronomical IV (demo)', desc: 'Play on Scratch', icon: 'game', url: 'https://scratch.mit.edu/projects/736683945' },
     ]},
     { title: 'The Agent', icon: 'agent', items: [
-      { title: 'The Agent 3', desc: 'Play on itch.io', icon: 'img/the-agent-3.svg', iconPlain: true, fallbackIcon: 'disc', url: 'https://itsenderium.itch.io/the-agent-3', repo: 'https://scratch.mit.edu/projects/790498978' },
+      { title: 'The Agent 3', desc: 'Play on itch.io or Scratch', icon: 'img/the-agent-3.svg', iconPlain: true, fallbackIcon: 'disc', url: 'https://itsenderium.itch.io/the-agent-3', repo: 'https://scratch.mit.edu/projects/790498978' },
       { title: 'The Agent 2', desc: 'Play on Scratch', icon: 'img/the-agent-2.svg', iconPlain: true, fallbackIcon: 'disc', url: 'https://scratch.mit.edu/projects/546022269' },
       { title: 'The Agent', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/417601862' },
     ]},
