@@ -67,9 +67,8 @@ window.SITE = {
       { title: 'The Agent', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/417601862' },
     ]},
     { title: 'More Games', icon: 'game', items: [
-      { title: 'Starfield Run', desc: 'Side-scrolling space shooter in the browser', icon: 'disc', url: 'https://your-username.github.io/starfield-run', repo: 'https://github.com/your-username/starfield-run' },
-      { title: 'Block Drop', desc: 'Falling-block puzzle game', icon: 'disc', url: 'https://your-username.github.io/block-drop', repo: 'https://github.com/your-username/block-drop' },
-      { title: 'Pixel Pong', desc: 'Two-player pong for one keyboard', icon: 'game', url: 'https://your-username.github.io/pixel-pong', repo: 'https://github.com/your-username/pixel-pong' },
+      { title: 'Crazy Cattle 2D', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/1162638731' },
+      { title: 'Absolute Gibberish generator', desc: 'Try on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/711775921' },
     ]},
   ]
 };
