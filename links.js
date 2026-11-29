@@ -65,9 +65,9 @@ window.SITE = {
       { title: 'Astronomical IV (demo)', desc: 'Play on Scratch', icon: 'game', url: 'https://scratch.mit.edu/projects/736683945' },
     ]},
     { title: 'The Agent', icon: 'agent', items: [
-      { title: 'The Agent 3', desc: 'Play on itch.io or Scratch', icon: 'img/the-agent-3.svg', iconPlain: true, fallbackIcon: 'disc', url: 'https://itsenderium.itch.io/the-agent-3', repo: 'https://scratch.mit.edu/projects/790498978' },
-      { title: 'The Agent 2', desc: 'Play on Scratch', icon: 'img/the-agent-2.svg', iconPlain: true, fallbackIcon: 'disc', url: 'https://scratch.mit.edu/projects/546022269' },
-      { title: 'The Agent', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/417601862' },
+      { title: 'The Agent 3', desc: 'Play on itch.io or Scratch', icon: 'img/the-agent-3.svg', iconPlain: true, fallbackIcon: 'disc', url: 'https://itsenderium.itch.io/the-agent-3', repo: 'https://scratch.mit.edu/projects/790498978', music: 'agent3.wav' },
+      { title: 'The Agent 2', desc: 'Play on Scratch', icon: 'img/the-agent-2.svg', iconPlain: true, fallbackIcon: 'disc', url: 'https://scratch.mit.edu/projects/546022269', music: 'agent2.wav' },
+      { title: 'The Agent', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/417601862', music: 'agent.wav' },
     ]},
     { title: 'More Games', icon: 'game', items: [
       { title: 'Crazy Cattle 2D', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/1162638731' },
