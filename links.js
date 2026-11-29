@@ -32,7 +32,7 @@
      action  – 'off' makes the item turn the system off             (optional)
 
    Built-in icons: game, disc, wrench, toolbox, code, terminal, repo, folder,
-   notepad, search, blocks, branch (GitHub profiles), puzzle (Scratch profiles),
+   notepad, search, blocks, photo, branch (GitHub profiles), puzzle (Scratch profiles),
    astro (Astronomical), astro5 (Astronomical V), agent (The Agent), globe, link, star, user, adduser, chat, mail,
    info, cube, palette, clock, download, display, keyboard, power, speaker, font
    ===================================================================== */
@@ -50,6 +50,7 @@ window.SITE = {
       { title: 'Online Text Editor', desc: 'Self-explanatory', icon: 'notepad', url: 'https://onlinetxt.pages.dev', repo: 'https://github.com/InsanityStudio/text' },
       { title: 'TOLORS Quoter', desc: 'Search and quote rejected Scratch suggestions', icon: 'search', url: 'https://tolors.pages.dev', repo: 'https://github.com/InsanityStudio/tolors' },
       { title: 'Screleted', desc: 'View any Scratch profile', icon: 'blocks', url: 'https://screleted.pages.dev', repo: 'https://github.com/InsanityStudio/screleted' },
+      { title: 'PFP Studio', desc: 'Turn any image into a Scratch profile picture or studio thumbnail', icon: 'photo', url: 'https://insanitystudio.github.io/pfpstudio/', repo: 'https://github.com/InsanityStudio/pfpstudio' },
       { title: 'This Website', desc: 'The source code for this website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io', repo: 'https://github.com/InsanityStudio/screleted' },
     ]},
     { title: 'Astronomical', icon: 'astro', items: [
