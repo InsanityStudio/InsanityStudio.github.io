@@ -86,6 +86,7 @@ svg.g .agrect{fill:url(#agg)}.light svg.g .agrect{fill:url(#aggd)}.light svg.g .
 .light #hint{color:rgba(20,28,45,.62)}.light kbd{border-color:rgba(20,30,50,.4)}
 #hint .tc{display:none}@media(pointer:coarse){#hint .kb{display:none}#hint .tc{display:inline}}
 @media(orientation:portrait){#sub{width:68vw}#clk{top:calc(12px + env(safe-area-inset-top));height:44px;min-width:0;font-size:15px}#clk svg{width:18px;height:18px}}
+body.drag .cat,body.drag .list,body.drag .it{transition:none!important}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style></head><body class="booting">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -239,11 +240,12 @@ const catEls=[...xmb.querySelectorAll('.cat')],listEls=[...xmb.querySelectorAll(
 C.forEach((c,i)=>c.it.forEach((it,j)=>it.el=listEls[i].children[j]));
 xmb.querySelectorAll('.th img').forEach(im=>{const swap=()=>im.parentNode.outerHTML=g(im.dataset.fb);if(im.complete&&!im.naturalWidth)swap();else im.addEventListener('error',swap)});
 const S=()=>Math.min(ST.sel[ci]??C[ci].d,C[ci].it.length-1),setS=v=>{ST.sel[ci]=v};
-function render(){
-  catEls.forEach((el,i)=>{const d=i-ci;el.style.transform=`translate(${372+d*150}px,197px)`;el.classList.toggle('on',!d)});
-  listEls.forEach((l,i)=>{l.style.transform=`translateX(${(i-ci)*150+(i==ci&&mode=='sub'?-230:0)}px)`;l.classList.toggle('show',i==ci)});
-  C.forEach((c,i)=>{const s=Math.min(ST.sel[i]??c.d,c.it.length-1);c.it.forEach((it,j)=>{const r=j-s,y=r==0?341:r>0?457+(r-1)*53:85+(r+1)*53;it.el.style.transform=`translateY(${y}px)`;it.el.style.opacity=y<VT||y>VB?0:'';it.el.classList.toggle('on',!r)})});
-  ST.c=ci;save()}
+const yAt=r=>r>=1?457+(r-1)*53:r>=0?341+r*116:r>=-1?85+(r+1)*256:85+(r+1)*53;
+function layout(fc,fs,drag){const rc=Math.round(fc);
+  catEls.forEach((el,i)=>{el.style.transform=`translate(${372+(i-fc)*150}px,197px)`;el.classList.toggle('on',i==rc)});
+  listEls.forEach((l,i)=>{l.style.transform=`translateX(${(i-fc)*150+(i==ci&&mode=='sub'?-230:0)}px)`;l.classList.toggle('show',i==rc);l.style.opacity=drag?Math.max(0,1-Math.abs(i-fc)*1.8):''});
+  C.forEach((c,i)=>{const s=i==ci&&fs!=null?fs:Math.min(ST.sel[i]??c.d,c.it.length-1);c.it.forEach((it,j)=>{const r=j-s,y=yAt(r);it.el.style.transform=`translateY(${y}px)`;it.el.style.opacity=y<VT||y>VB?0:drag&&y>125&&y<285?Math.min(1,Math.abs(y-205)/80):'';it.el.classList.toggle('on',Math.abs(r)<.5)})})}
+function render(){layout(ci,null,false);ST.c=ci;save()}
 
 /* ---------- modes ---------- */
 let mode='off',sub=null,D=null;
@@ -292,12 +294,26 @@ xmb.addEventListener('contextmenu',e=>{const it=e.target.closest('.it');if(!it||
 let lp=0;xmb.addEventListener('touchstart',e=>{const it=e.target.closest('.it');clearTimeout(lp);if(!it||mode!='xmb')return;const x=C[ci].it[+it.dataset.j];if(!x||!x.repo)return;
   lp=setTimeout(()=>{swiped=Date.now()+400;setS(+it.dataset.j);render();sf('ok');go(x.repo,x.rs)},600)},{passive:true});
 ['touchend','touchmove','touchcancel'].forEach(t=>xmb.addEventListener(t,()=>clearTimeout(lp),{passive:true}));
-let tx0=0,ty0=0;
-addEventListener('touchstart',e=>{const t=e.touches[0];tx0=t.clientX;ty0=t.clientY;ac()},{passive:true});
-addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0,ax=Math.abs(dx),ay=Math.abs(dy);if(Math.max(ax,ay)<28||mode=='dlg')return;swiped=Date.now();
+let tx0=0,ty0=0,ax0=null,fc0=0,fs0=0,fcur=0,lastR=0,vx=0,vy=0,lx=0,ly=0,lt=0;
+const unitX=()=>150*SC,unitY=()=>53*SC,clampR=(v,lo,hi)=>v<lo?lo-(lo-v)*.3:v>hi?hi+(v-hi)*.3:v;
+addEventListener('touchstart',e=>{const t=e.touches[0];tx0=lx=t.clientX;ty0=ly=t.clientY;lt=performance.now();vx=vy=0;ax0=null;ac()},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0],dx=t.clientX-tx0,dy=t.clientY-ty0,now=performance.now(),dt=Math.max(1,now-lt);
+  vx=vx*.4+(t.clientX-lx)/dt*.6;vy=vy*.4+(t.clientY-ly)/dt*.6;lx=t.clientX;ly=t.clientY;lt=now;
+  if(!ax0){if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;ax0=Math.abs(dx)>Math.abs(dy)?'x':'y';swiped=Date.now()+600;
+    if(mode=='xmb'){document.body.classList.add('drag');fc0=ci;fs0=S();lastR=ax0=='x'?ci:fs0}}
+  swiped=Date.now()+600;if(mode!='xmb')return;
+  if(ax0=='x'){fcur=clampR(fc0-dx/unitX(),0,C.length-1);layout(fcur,null,true);const r=Math.round(Math.max(0,Math.min(C.length-1,fcur)));if(r!=lastR){lastR=r;sf('cat')}}
+  else{const n=C[ci].it.length;fcur=clampR(fs0-dy/unitY(),0,n-1);layout(ci,fcur,true);const r=Math.round(Math.max(0,Math.min(n-1,fcur)));if(r!=lastR){lastR=r;sf('move')}}},{passive:true});
+addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;
+  if(!ax0){return}swiped=Date.now();
   if(mode=='off')return wake();
-  if(ax>ay){if(mode=='sub'){if(dx>0){sf('back');closeSub()}}else key(dx<0?'right':'left')}
-  else{const n=Math.max(1,Math.min(4,Math.round(ay/(90*SC))));for(let i=0;i<n;i++)key(dy<0?'down':'up')}},{passive:true});
+  if(mode=='xmb'){document.body.classList.remove('drag');
+    if(ax0=='x'){const fl=Math.abs(vx)>.35?Math.sign(-vx)*.5:0;ci=Math.max(0,Math.min(C.length-1,Math.round(fcur+fl)))}
+    else{const n=C[ci].it.length,fl=Math.max(-4,Math.min(4,-vy*120/unitY()));setS(Math.max(0,Math.min(n-1,Math.round(fcur+fl))))}
+    render();ax0=null;return}
+  if(mode=='sub'){if(ax0=='x'){if(dx>0){sf('back');closeSub()}}else{const n=Math.max(1,Math.min(4,Math.round(Math.abs(dy)/(60*SC))));for(let i=0;i<n;i++)key(dy<0?'down':'up')}}
+  ax0=null},{passive:true});
+addEventListener('touchcancel',()=>{if(ax0&&mode=='xmb'){document.body.classList.remove('drag');render()}ax0=null},{passive:true});
 let wy=0,wx=0,wt=0,ws=0;addEventListener('wheel',e=>{if(mode!='xmb'&&mode!='sub')return;const now=Date.now();if(now-wt>220){wy=0;wx=0}wt=now;
   const m=e.deltaMode==1?40:e.deltaMode==2?400:1;wy+=e.deltaY*m;wx+=e.deltaX*m;
   if(mode=='xmb'&&Math.abs(wx)>90&&Math.abs(wx)>Math.abs(wy)){key(wx>0?'right':'left');wx=0;wy=0;return}
