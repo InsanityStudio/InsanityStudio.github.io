@@ -88,6 +88,10 @@ svg.g .agrect{fill:url(#agg)}.light svg.g .agrect{fill:url(#aggd)}.light svg.g .
 @media(orientation:portrait){#sub{width:68vw}#clk{top:calc(12px + env(safe-area-inset-top));height:44px;min-width:0;font-size:15px}#clk svg{width:18px;height:18px}}
 .cat,.list,.it{will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 body.drag .cat,body.drag .list,body.drag .it{transition:none!important}
+#pv{position:fixed;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity .9s ease;pointer-events:none}
+#pv::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.2) 60%,rgba(0,0,0,.35))}
+#pv.on{opacity:1}
+.light #pv::after{background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.35) 60%,rgba(255,255,255,.5))}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style></head><body class="booting">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -97,6 +101,7 @@ body.drag .cat,body.drag .list,body.drag .it{transition:none!important}
 <linearGradient id="rimd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2533"/><stop offset="1" stop-color="#1e2533" stop-opacity=".6"/></linearGradient>
 </defs></svg>
 <canvas id="bg"></canvas>
+<div id="pv"></div>
 <div id="vp"><div id="stage"><div id="xmb"></div></div></div>
 <div id="clk"><span id="time"></span></div>
 <div id="sub"><div id="subl"></div></div>
@@ -217,7 +222,7 @@ const sf=k=>{if(ST.sound!=0)return;const b=CUS[k]||(k=='cat'&&CUS.move);if(b&&AC
 
 /* ---------- links ---------- */
 function go(url,same){const a=document.createElement('a');a.href=url;if(!same){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove()}
-const toItem=x=>x.action=='off'?{n:x.title,s:x.desc||'',i:x.icon||'power',a:()=>dlg('Turn off the system?',['Yes','No'],i=>{if(i==0)off(false)},1)}:({n:x.title,s:x.desc||'',i:x.icon||'cube',fb:x.fallbackIcon,il:x.iconLight,bare:x.iconPlain,repo:x.repo,rs:x.sameTab,
+const toItem=x=>x.action=='off'?{n:x.title,s:x.desc||'',i:x.icon||'power',a:()=>dlg('Turn off the system?',['Yes','No'],i=>{if(i==0)off(false)},1)}:({n:x.title,s:x.desc||'',i:x.icon||'cube',fb:x.fallbackIcon,il:x.iconLight,bare:x.iconPlain,bg:x.background,mu:x.music,repo:x.repo,rs:x.sameTab,
   l:x.links?x.links.map(y=>({n:y.title,v:y.desc,a:y.url?()=>go(y.url,y.sameTab):null})):undefined,
   a:x.url?()=>go(x.url,x.sameTab):()=>dlg(x.message||x.desc||'Nothing here yet.')});
 
@@ -228,6 +233,7 @@ const C=[
   {n:'Theme Settings',s:'Changes the background colour and waves.',i:'palette',o:{k:'theme',v:TN}},
   {n:'Display Settings',s:'Sets the background animation.',i:'display',o:{k:'waves',v:['Animated Waves','Still Waves']}},
   {n:'Sound Settings',s:'Interface sounds and your own sound files.',i:'speaker',l:()=>[{n:'Interface Sounds',v:ST.sound?'Off':'On',a(){ST.sound=ST.sound?0:1;save();this.v=ST.sound?'Off':'On';renderSub();sf('ok')}},
+   {n:'Game Preview Music',v:ST.pmusic==1?'Off':'On',a(){ST.pmusic=ST.pmusic==1?0:1;save();this.v=ST.pmusic==1?'Off':'On';renderSub();sf('ok');if(ST.pmusic==1&&pvAudio){const a=pvAudio;pvAudio=null;fadeAudio(a,0,400,()=>a.pause())}}},
    {n:'Load Sound Files…',a:pickSounds},{n:'Use Built-in Sounds',a(){for(const k in CUS)delete CUS[k];try{localStorage.removeItem('xmbsnd')}catch(e){}dlg('Built-in sounds are now in use.')}}]},
   {n:'Font Settings',s:'Loads a font file (.ttf, .otf, .woff) from your device.',i:'font',l:[{n:'Load Font File…',a:()=>pickFont()},{n:'Use Built-in Font',a:()=>{clearFont();dlg('The built-in font is now in use.')}}]},
   {n:'Date and Time Settings',s:'Sets the clock format.',i:'clock',o:{k:'clock',v:['12-Hour Clock','24-Hour Clock']}},
@@ -255,7 +261,20 @@ function layout(fc,fs,drag,only){const rc=Math.round(fc);if(only!='y'){
   listEls.forEach((l,i)=>{l.style.transform=`translate3d(${(i-fc)*150+(i==ci&&mode=='sub'?-230:0)}px,0,0)`;l.classList.toggle('show',i==rc);l.style.opacity=drag?Math.max(0,1-Math.abs(i-fc)*1.8):''})}
   if(only=='x')return;
   C.forEach((c,i)=>{if(only=='y'&&i!=ci)return;const s=i==ci&&fs!=null?fs:Math.min(ST.sel[i]??c.d,c.it.length-1);c.it.forEach((it,j)=>{const r=j-s,y=yAt(r);it.el.style.transform=`translate3d(0,${y}px,0)`;it.el.style.opacity=y<VT||y>VB?0:drag&&y>125&&y<285?Math.min(1,Math.abs(y-205)/80):'';it.el.classList.toggle('on',Math.abs(r)<.5)})})}
-function render(){layout(ci,null,false);ST.c=ci;save()}
+function render(){layout(ci,null,false);ST.c=ci;save();schedulePreview()}
+/* ---------- game previews: after 1 second on an item, fade in its background and music ---------- */
+const pvEl=$('#pv');let pvItem=null,pvTimer=0,pvAudio=null,pvFade=0,hoverIt=null;
+function fadeAudio(a,to,ms,done){clearInterval(pvFade);const from=a.volume,t0=performance.now();pvFade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);try{a.volume=from+(to-from)*k}catch(e){}if(k>=1){clearInterval(pvFade);done&&done()}},40)}
+function stopPreview(){clearTimeout(pvTimer);if(!pvItem)return;pvItem=null;pvEl.classList.remove('on');
+  const a=pvAudio;pvAudio=null;if(a){fadeAudio(a,0,500,()=>{a.pause();a.src=''})}}
+function startPreview(it){if(pvItem===it)return;stopPreview();if(!it||!(it.bg||it.mu))return;pvItem=it;
+  if(it.bg){const im=new Image();im.onload=()=>{if(pvItem===it){pvEl.style.backgroundImage=`url("${encodeURI(it.bg)}")`;pvEl.classList.add('on')}};im.src=it.bg}
+  if(it.mu&&ST.pmusic!=1){const a=new Audio(it.mu);a.loop=true;a.volume=0;pvAudio=a;a.play().then(()=>{if(pvAudio===a)fadeAudio(a,.8,1200)}).catch(()=>{})}}
+function schedulePreview(){const it=hoverIt||(mode=='xmb'||mode=='sub'?C[ci].it[S()]:null);
+  if(it===pvItem)return;stopPreview();if(it&&(it.bg||it.mu))pvTimer=setTimeout(()=>startPreview(it),1000)}
+xmb.addEventListener('mouseover',e=>{const el=e.target.closest('.it');if(!el||mode!='xmb'||!el.closest('.list.show'))return;const it=C[ci].it[+el.dataset.j];if(it!==hoverIt){hoverIt=it;schedulePreview()}});
+xmb.addEventListener('mouseout',e=>{const el=e.target.closest('.it');if(!el||(e.relatedTarget&&el.contains(e.relatedTarget)))return;hoverIt=null;schedulePreview()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview();else schedulePreview()});
 
 /* ---------- modes ---------- */
 let mode='off',sub=null,D=null;
@@ -270,7 +289,7 @@ function dlg(msg,btns,cb,def){D={btns:btns||['OK'],cb,i:def||0,prev:mode=='dlg'?
 function renderD(){$('#dbtn').innerHTML=D.btns.map((b,i)=>`<span class="${i==D.i?'on':''}" data-i="${i}">${esc(b)}</span>`).join('')}
 function closeD(ch){const d=D;D=null;mode=d.prev;$('#dlg').classList.remove('open');if(d.cb)d.cb(ch)}
 let offKind=null;
-function off(blank){if(sub)closeSub();offKind=blank?'blank':'off';mode='off';black.querySelector('p').textContent=blank?'':'Tap, click or press any key to turn on';if(!blank)document.body.classList.add('booting');black.classList.remove('hide')}
+function off(blank){stopPreview();if(sub)closeSub();offKind=blank?'blank':'off';mode='off';black.querySelector('p').textContent=blank?'':'Tap, click or press any key to turn on';if(!blank)document.body.classList.add('booting');black.classList.remove('hide')}
 function wake(){black.classList.add('hide');mode='xmb';if(offKind!='blank'){sf('boot');setTimeout(()=>document.body.classList.remove('booting'),350)}offKind=null}
 
 /* ---------- input ---------- */
@@ -311,7 +330,7 @@ addEventListener('touchstart',e=>{const t=e.touches[0];tx0=lx=t.clientX;ty0=ly=t
 addEventListener('touchmove',e=>{const t=e.touches[0],dx=t.clientX-tx0,dy=t.clientY-ty0,now=performance.now(),dt=Math.max(1,now-lt);
   vx=vx*.4+(t.clientX-lx)/dt*.6;vy=vy*.4+(t.clientY-ly)/dt*.6;lx=t.clientX;ly=t.clientY;lt=now;
   if(!ax0){if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;ax0=Math.abs(dx)>Math.abs(dy)?'x':'y';swiped=Date.now()+600;
-    if(mode=='xmb'){document.body.classList.add('drag');fc0=ci;fs0=S();lastR=ax0=='x'?ci:fs0}}
+    if(mode=='xmb'){document.body.classList.add('drag');stopPreview();fc0=ci;fs0=S();lastR=ax0=='x'?ci:fs0}}
   swiped=Date.now()+600;if(mode!='xmb')return;
   if(ax0=='x'){fcur=clampR(fc0-dx/unitX(),0,C.length-1);queue('x');const r=Math.round(Math.max(0,Math.min(C.length-1,fcur)));if(r!=lastR){lastR=r;sf('cat')}}
   else{const n=C[ci].it.length;fcur=clampR(fs0-dy/unitY(),0,n-1);queue('y');const r=Math.round(Math.max(0,Math.min(n-1,fcur)));if(r!=lastR){lastR=r;sf('move')}}},{passive:true});

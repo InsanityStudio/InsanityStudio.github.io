@@ -30,6 +30,9 @@
      sameTab – true to open the links in the same tab               (optional)
      message – pop-up text shown instead, if there is no url        (optional)
      action  – 'off' makes the item turn the system off             (optional)
+     background – image that fades in behind the menu after the item has
+               been selected or hovered for 1 second, e.g. 'astronomicalv.png' (optional)
+     music   – song that fades in at the same time and loops, e.g. 'astronomicalv.mp3' (optional)
 
    Built-in icons: game, disc, wrench, toolbox, code, terminal, repo, folder,
    notepad, search, blocks, photo, branch (GitHub profiles), puzzle (Scratch profiles),
@@ -54,7 +57,7 @@ window.SITE = {
       { title: 'This Website', desc: 'The source code for this website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io', repo: 'https://github.com/InsanityStudio/screleted' },
     ]},
     { title: 'Astronomical', icon: 'astro', items: [
-      { title: 'Astronomical V', desc: 'Play on itch.io or Scratch', icon: 'img/astronomical-v.svg', iconPlain: true, fallbackIcon: 'astro5', url: 'https://itsenderium.itch.io/astronomical-v', repo: 'https://scratch.mit.edu/projects/863738897' },
+      { title: 'Astronomical V', desc: 'Play on itch.io or Scratch', icon: 'img/astronomical-v.svg', iconPlain: true, fallbackIcon: 'astro5', url: 'https://itsenderium.itch.io/astronomical-v', repo: 'https://scratch.mit.edu/projects/863738897', background: 'astronomicalv.png', music: 'astronomicalv.mp3' },
       { title: 'Astronomical the Third', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/470794921' },
       { title: 'Astronomical the Sequel', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/406633235' },
       { title: 'Astronomical', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/971366506' },
