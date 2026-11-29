@@ -361,8 +361,8 @@ precision mediump float;
 uniform vec2 R;uniform float S,t,sa,aT,aB;uniform int mode,ng,nb,n,hi;uniform vec3 bg0,bg1,base;uniform vec4 gw[3];uniform vec3 gc[3];uniform float ph[3];uniform int wn[3];uniform vec3 wc[12];
 void main(){
  vec2 p=vec2(gl_FragCoord.x,R.y*S-gl_FragCoord.y)/S;float X=p.x,Y=p.y,W=R.x,H=R.y,xw=X/W;vec3 col;
- if(mode!=1){float k=((1.-xw)+Y/H)*.5;vec3 m=mix(bg0,bg1,.55);col=k<.5?mix(bg0,m,k*2.):mix(m,bg1,(k-.5)*2.);col=mix(col,vec3(1.),.13*max(0.,1.-length(p-vec2(.85*W,.08*H))/(.65*W)));}
- else{col=base;for(int i=0;i<3;i++){if(i>=ng)break;col=mix(col,gc[i],gw[i].w*max(0.,1.-length(p-gw[i].xy*vec2(W,H))/(max(W,H)*gw[i].z)));}}
+ if(mode!=1){float k=((1.-xw)+Y/H)*.5;vec3 m=mix(bg0,bg1,.55);col=k<.5?mix(bg0,m,k*2.):mix(m,bg1,(k-.5)*2.);{float k=max(0.,1.-length((p-vec2(.85*W,.02*H))/vec2(1.1*W,.5*H)));col=mix(col,vec3(1.),.13*k*k*(3.-2.*k));}}
+ else{col=base;for(int i=0;i<3;i++){if(i>=ng)break;vec2 q=(p-gw[i].xy*vec2(W,H))/(max(W,H)*gw[i].z*vec2(1.9,.7));float k=max(0.,1.-length(q));col=mix(col,gc[i],gw[i].w*k*k*(3.-2.*k));}}
  vec3 add=vec3(0.);float bs=H*.72-xw*H*.22;
  for(int b=0;b<3;b++){if(b>=nb)break;float P=ph[b];
   vec3 c=wc[b*4];float f=xw*float(wn[b]-1);
@@ -408,8 +408,8 @@ const STARS=Array.from({length:170},()=>[Math.random(),Math.random(),Math.random
 function draw(t){
   cx.setTransform(dpr,0,0,dpr,0,0);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
   if(T.g){const[a,b]=T.g,gr=cx.createLinearGradient(W,0,0,H);gr.addColorStop(0,a);gr.addColorStop(.5,mix(a,b,.55));gr.addColorStop(1,b);cx.fillStyle=gr;cx.fillRect(0,0,W,H);
-    const rg=cx.createRadialGradient(W*.85,H*.08,0,W*.85,H*.08,W*.65);rg.addColorStop(0,'rgba(255,255,255,.13)');rg.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=rg;cx.fillRect(0,0,W,H)}
-  else{cx.fillStyle=T.base;cx.fillRect(0,0,W,H);for(const[gx,gy,gr0,gc,ga]of T.glows||[]){const r=Math.max(W,H)*gr0,rg=cx.createRadialGradient(W*gx,H*gy,0,W*gx,H*gy,r);rg.addColorStop(0,gc);rg.addColorStop(1,'rgba(0,0,0,0)');cx.globalAlpha=ga;cx.fillStyle=rg;cx.fillRect(0,0,W,H)}cx.globalAlpha=1}
+    cx.save();cx.translate(W*.85,H*.02);cx.scale(1.1*W,.5*H);const rg=cx.createRadialGradient(0,0,0,0,0,1);rg.addColorStop(0,'rgba(255,255,255,.13)');rg.addColorStop(.5,'rgba(255,255,255,.065)');rg.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=rg;cx.fillRect(-2,-2,4,4);cx.restore()}
+  else{cx.fillStyle=T.base;cx.fillRect(0,0,W,H);for(const[gx,gy,gr0,gc,ga]of T.glows||[]){const r=Math.max(W,H)*gr0;cx.save();cx.translate(W*gx,H*gy);cx.scale(r*1.9,r*.7);const rg=cx.createRadialGradient(0,0,0,0,0,1);rg.addColorStop(0,gc);rg.addColorStop(.5,gc+'80');rg.addColorStop(1,'rgba(0,0,0,0)');cx.globalAlpha=ga;cx.fillStyle=rg;cx.fillRect(-2,-2,4,4);cx.restore()}cx.globalAlpha=1}
   if(T.stars){cx.fillStyle='#fff';for(const[sx,sy,sr,sp]of STARS){cx.globalAlpha=.25+.25*Math.sin(t*.8+sp);cx.fillRect(sx*W,sy*H,sr,sr)}cx.globalAlpha=1}
   const neon=!T.g&&!T.light,lt=T.light;cx.globalCompositeOperation=lt?'source-over':'lighter';
   const base=X=>H*.72-(X/W)*H*.22,st=Math.max(10,W/(neon?80:110));
