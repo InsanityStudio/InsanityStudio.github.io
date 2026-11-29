@@ -183,7 +183,15 @@ const TN=['Original','Seasonal','Red','Green','Purple','Gold','Pink','Black','Wh
 
 /* ---------- sound ---------- */
 let AC;
-function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state=='suspended')AC.resume();decodeRaw();return AC}
+function newAC(){try{if(AC&&AC.state!='closed')AC.close()}catch(e){}try{AC=new(window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,1,22050),x=AC.createBufferSource();x.buffer=b;x.connect(AC.destination);x.start(0)}catch(e){AC=null}}
+function ac(){if(!AC||AC.state=='closed')newAC();
+  if(AC&&AC.state!='running'){const c=AC;let p;try{p=c.resume()}catch(e){}
+    Promise.resolve(p).then(()=>setTimeout(()=>{if(AC===c&&c.state!='running')newAC()},250),()=>{if(AC===c)newAC()})}
+  decodeRaw();return AC}
+/* iOS pauses audio ("interrupted") when the tab is hidden or a link is opened; wake it on the next touch, click or key */
+['touchend','click','keydown'].forEach(t=>addEventListener(t,()=>{if(AC&&AC.state!='running')ac()},true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!='running'){try{AC.resume()}catch(e){}}});
+addEventListener('pageshow',e=>{if(e.persisted&&AC){try{AC.resume()}catch(e2){}}});
 function tone(f,d,type,gain,when,f2){const a=ac();if(!a)return;const t=a.currentTime+Math.max(0,when||0),o=a.createOscillator(),v=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(gain||.05,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(a.destination);o.start(t);o.stop(t+d+.03)}
 function noise(d,f,q,gain,when){const a=ac();if(!a)return;const t=a.currentTime+(when||0),n=Math.ceil(a.sampleRate*d),bf=a.createBuffer(1,n,a.sampleRate),ch=bf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n)**3;
   const s=a.createBufferSource(),bp=a.createBiquadFilter(),v=a.createGain();s.buffer=bf;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;v.gain.value=gain;s.connect(bp).connect(v).connect(a.destination);s.start(t)}
