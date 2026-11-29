@@ -364,6 +364,9 @@ void main(){
  if(mode!=1){float k=((1.-xw)+Y/H)*.5;vec3 m=mix(bg0,bg1,.55);col=k<.5?mix(bg0,m,k*2.):mix(m,bg1,(k-.5)*2.);}
  else{col=base;}
  vec3 add=vec3(0.);float bs=H*.72-xw*H*.22;
+ {float P0=ph[0],ym0=bs+sin(xw*3.6+t*.32+.77+P0)*H*.06+sin(xw*1.6-t*.21+1.21+P0*.7)*H*.05,d0=(Y-ym0)/H,near=exp(-d0*d0/.09);
+  if(mode==1){for(int i=0;i<3;i++){if(i>=ng)break;float dx=(xw-gw[i].x)/.55;col=mix(col,gc[i],gw[i].w*.85*exp(-dx*dx)*near);}}
+  if(mode!=2)col*=mix(.7,1.,exp(-d0*d0/.14));}
  for(int b=0;b<3;b++){if(b>=nb)break;float P=ph[b];
   vec3 c=wc[b*4];float f=xw*float(wn[b]-1);
   for(int j=0;j<3;j++){if(j>=wn[b]-1)break;c=mix(c,wc[b*4+j+1],clamp(f-float(j),0.,1.));}
@@ -371,7 +374,7 @@ void main(){
    float tp=bs+s1*H*.05+sin(xw*2.3-t*.2+fk+P)*H*.04,bt=bs+H*(.07+.03*sin(xw*3.+t*.25+fk+P))+s1*H*.03;
    float a=sa*clamp(Y-min(tp,bt)+.5,0.,1.)*clamp(max(tp,bt)-Y+.5,0.,1.);
    if(mode==2)col=mix(col,c,a);else add+=c*a;}
-  {float ym=bs+sin(xw*3.6+t*.32+.77+P)*H*.06+sin(xw*1.6-t*.21+1.21+P*.7)*H*.05,dg=(Y-ym)/H,g;if(mode==1)g=(.30*exp(-dg*dg/.02)+.16*exp(-dg*dg/.003))*(nb>1?.7:1.);else if(mode==2)g=.12*exp(-dg*dg/.025);else g=.10*exp(-dg*dg/.025);if(mode==2)col=mix(col,c,g);else add+=c*g;}
+  {float ym=bs+sin(xw*3.6+t*.32+.77+P)*H*.06+sin(xw*1.6-t*.21+1.21+P*.7)*H*.05,dg=(Y-ym)/H,g;if(mode==1)g=(.14*exp(-dg*dg/.05)+.06*exp(-dg*dg/.005))*(nb>1?.7:1.);else if(mode==2)g=.08*exp(-dg*dg/.05);else g=.055*exp(-dg*dg/.05);if(mode==2)col=mix(col,c,g);else add+=c*g;}
   float s2=sin(xw*2.2+t*.12+P)*H*.004;
   for(int i=0;i<22;i++){if(i>=n)break;float fi=float(i);
    float y=bs+sin(xw*3.6+t*.32+fi*.07+P)*H*.06+sin(xw*1.6-t*.21+fi*.11+P*.7)*H*.05+(fi-11.)*s2;
@@ -418,7 +421,7 @@ function draw(t){
   for(const wv of T.waves){const ph=wv.ph||0;let ss='#fff';if(wv.c){ss=cx.createLinearGradient(0,0,W,0);wv.c.forEach((c,i)=>ss.addColorStop(i/(wv.c.length-1),c))}
     const yAt=(X,i)=>base(X)+Math.sin(X/W*3.6+t*.32+i*.07+ph)*H*.06+Math.sin(X/W*1.6-t*.21+i*.11+ph*.7)*H*.05+(i-11)*H*.004*Math.sin(X/W*2.2+t*.12+ph);
     cx.fillStyle=ss;cx.strokeStyle=ss;
-    {const hz=new Path2D();for(let X=0;X<=W+st;X+=st){const y=yAt(X,11);X?hz.lineTo(X,y):hz.moveTo(X,y)}cx.lineCap='round';for(const[w,a]of[[.34,.05],[.2,.06],[.08,.08]]){cx.lineWidth=H*w;cx.globalAlpha=a*(neon?1:lt?1.2:.8);cx.stroke(hz)}}
+    {const hz=new Path2D();for(let X=0;X<=W+st;X+=st){const y=yAt(X,11);X?hz.lineTo(X,y):hz.moveTo(X,y)}cx.lineCap='round';for(const[w,a]of[[.5,.03],[.3,.035],[.12,.04]]){cx.lineWidth=H*w;cx.globalAlpha=a*(neon?1:lt?1.2:.8);cx.stroke(hz)}}
     for(let k=0;k<2;k++){cx.beginPath();for(let X=0;X<=W+st;X+=st)cx.lineTo(X,base(X)+Math.sin(X/W*5+t*.3+k*1.7+ph)*H*.05+Math.sin(X/W*2.3-t*.2+k+ph)*H*.04);
       for(let X=W+st;X>=0;X-=st)cx.lineTo(X,base(X)+H*(.07+.03*Math.sin(X/W*3+t*.25+k+ph))+Math.sin(X/W*5+t*.3+k*1.7+ph)*H*.03);cx.closePath();cx.globalAlpha=neon?.09:lt?.14:.035;cx.fill()}
     const n=neon?Math.max(8,Math.round(20/T.waves.length)):22,hi=neon?4:6,thin=new Path2D(),bright=new Path2D(),glow=new Path2D();
