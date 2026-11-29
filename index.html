@@ -86,6 +86,7 @@ svg.g .agrect{fill:url(#agg)}.light svg.g .agrect{fill:url(#aggd)}.light svg.g .
 .light #hint{color:rgba(20,28,45,.62)}.light kbd{border-color:rgba(20,30,50,.4)}
 #hint .tc{display:none}@media(pointer:coarse){#hint .kb{display:none}#hint .tc{display:inline}}
 @media(orientation:portrait){#sub{width:68vw}#clk{top:calc(12px + env(safe-area-inset-top));height:44px;min-width:0;font-size:15px}#clk svg{width:18px;height:18px}}
+.cat,.list,.it{will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 body.drag .cat,body.drag .list,body.drag .it{transition:none!important}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style></head><body class="booting">
@@ -241,10 +242,11 @@ C.forEach((c,i)=>c.it.forEach((it,j)=>it.el=listEls[i].children[j]));
 xmb.querySelectorAll('.th img').forEach(im=>{const swap=()=>im.parentNode.outerHTML=g(im.dataset.fb);if(im.complete&&!im.naturalWidth)swap();else im.addEventListener('error',swap)});
 const S=()=>Math.min(ST.sel[ci]??C[ci].d,C[ci].it.length-1),setS=v=>{ST.sel[ci]=v};
 const yAt=r=>r>=1?457+(r-1)*53:r>=0?341+r*116:r>=-1?85+(r+1)*256:85+(r+1)*53;
-function layout(fc,fs,drag){const rc=Math.round(fc);
-  catEls.forEach((el,i)=>{el.style.transform=`translate(${372+(i-fc)*150}px,197px)`;el.classList.toggle('on',i==rc)});
-  listEls.forEach((l,i)=>{l.style.transform=`translateX(${(i-fc)*150+(i==ci&&mode=='sub'?-230:0)}px)`;l.classList.toggle('show',i==rc);l.style.opacity=drag?Math.max(0,1-Math.abs(i-fc)*1.8):''});
-  C.forEach((c,i)=>{const s=i==ci&&fs!=null?fs:Math.min(ST.sel[i]??c.d,c.it.length-1);c.it.forEach((it,j)=>{const r=j-s,y=yAt(r);it.el.style.transform=`translateY(${y}px)`;it.el.style.opacity=y<VT||y>VB?0:drag&&y>125&&y<285?Math.min(1,Math.abs(y-205)/80):'';it.el.classList.toggle('on',Math.abs(r)<.5)})})}
+function layout(fc,fs,drag,only){const rc=Math.round(fc);if(only!='y'){
+  catEls.forEach((el,i)=>{el.style.transform=`translate3d(${372+(i-fc)*150}px,197px,0)`;el.classList.toggle('on',i==rc)});
+  listEls.forEach((l,i)=>{l.style.transform=`translate3d(${(i-fc)*150+(i==ci&&mode=='sub'?-230:0)}px,0,0)`;l.classList.toggle('show',i==rc);l.style.opacity=drag?Math.max(0,1-Math.abs(i-fc)*1.8):''})}
+  if(only=='x')return;
+  C.forEach((c,i)=>{if(only=='y'&&i!=ci)return;const s=i==ci&&fs!=null?fs:Math.min(ST.sel[i]??c.d,c.it.length-1);c.it.forEach((it,j)=>{const r=j-s,y=yAt(r);it.el.style.transform=`translate3d(0,${y}px,0)`;it.el.style.opacity=y<VT||y>VB?0:drag&&y>125&&y<285?Math.min(1,Math.abs(y-205)/80):'';it.el.classList.toggle('on',Math.abs(r)<.5)})})}
 function render(){layout(ci,null,false);ST.c=ci;save()}
 
 /* ---------- modes ---------- */
@@ -295,6 +297,7 @@ let lp=0;xmb.addEventListener('touchstart',e=>{const it=e.target.closest('.it');
   lp=setTimeout(()=>{swiped=Date.now()+400;setS(+it.dataset.j);render();sf('ok');go(x.repo,x.rs)},600)},{passive:true});
 ['touchend','touchmove','touchcancel'].forEach(t=>xmb.addEventListener(t,()=>clearTimeout(lp),{passive:true}));
 let tx0=0,ty0=0,ax0=null,fc0=0,fs0=0,fcur=0,lastR=0,vx=0,vy=0,lx=0,ly=0,lt=0;
+let qd=0,qax=null;function queue(a){qax=a;if(qd)return;qd=requestAnimationFrame(()=>{qd=0;if(!document.body.classList.contains('drag'))return;qax=='x'?layout(fcur,null,true,'x'):layout(ci,fcur,true,'y')})}
 const unitX=()=>150*SC,unitY=()=>53*SC,clampR=(v,lo,hi)=>v<lo?lo-(lo-v)*.3:v>hi?hi+(v-hi)*.3:v;
 addEventListener('touchstart',e=>{const t=e.touches[0];tx0=lx=t.clientX;ty0=ly=t.clientY;lt=performance.now();vx=vy=0;ax0=null;ac()},{passive:true});
 addEventListener('touchmove',e=>{const t=e.touches[0],dx=t.clientX-tx0,dy=t.clientY-ty0,now=performance.now(),dt=Math.max(1,now-lt);
@@ -302,12 +305,12 @@ addEventListener('touchmove',e=>{const t=e.touches[0],dx=t.clientX-tx0,dy=t.clie
   if(!ax0){if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;ax0=Math.abs(dx)>Math.abs(dy)?'x':'y';swiped=Date.now()+600;
     if(mode=='xmb'){document.body.classList.add('drag');fc0=ci;fs0=S();lastR=ax0=='x'?ci:fs0}}
   swiped=Date.now()+600;if(mode!='xmb')return;
-  if(ax0=='x'){fcur=clampR(fc0-dx/unitX(),0,C.length-1);layout(fcur,null,true);const r=Math.round(Math.max(0,Math.min(C.length-1,fcur)));if(r!=lastR){lastR=r;sf('cat')}}
-  else{const n=C[ci].it.length;fcur=clampR(fs0-dy/unitY(),0,n-1);layout(ci,fcur,true);const r=Math.round(Math.max(0,Math.min(n-1,fcur)));if(r!=lastR){lastR=r;sf('move')}}},{passive:true});
+  if(ax0=='x'){fcur=clampR(fc0-dx/unitX(),0,C.length-1);queue('x');const r=Math.round(Math.max(0,Math.min(C.length-1,fcur)));if(r!=lastR){lastR=r;sf('cat')}}
+  else{const n=C[ci].it.length;fcur=clampR(fs0-dy/unitY(),0,n-1);queue('y');const r=Math.round(Math.max(0,Math.min(n-1,fcur)));if(r!=lastR){lastR=r;sf('move')}}},{passive:true});
 addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;
   if(!ax0){return}swiped=Date.now();
   if(mode=='off')return wake();
-  if(mode=='xmb'){document.body.classList.remove('drag');
+  if(mode=='xmb'){document.body.classList.remove('drag');if(qd){cancelAnimationFrame(qd);qd=0}
     if(ax0=='x'){const fl=Math.abs(vx)>.35?Math.sign(-vx)*.5:0;ci=Math.max(0,Math.min(C.length-1,Math.round(fcur+fl)))}
     else{const n=C[ci].it.length,fl=Math.max(-4,Math.min(4,-vy*120/unitY()));setS(Math.max(0,Math.min(n-1,Math.round(fcur+fl))))}
     render();ax0=null;return}
@@ -322,7 +325,7 @@ let wy=0,wx=0,wt=0,ws=0;addEventListener('wheel',e=>{if(mode!='xmb'&&mode!='sub'
   else if(Math.abs(wy)>=50){key(wy>0?'down':'up');wy-=Math.sign(wy)*50}},{passive:true});
 
 /* ---------- background (WebGL, with a 2D fallback) ---------- */
-let cv=$('#bg'),cx=null,G=null,W=0,H=0,dpr=1,dirty=true,Q=matchMedia('(pointer:coarse)').matches?.75:1;
+let cv=$('#bg'),cx=null,G=null,W=0,H=0,dpr=1,dirty=true,Q=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)?.6:matchMedia('(pointer:coarse)').matches?.75:1;
 const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -396,7 +399,7 @@ function draw(t){
   if(!lt){const vg=cx.createLinearGradient(0,H*.6,0,H);vg.addColorStop(0,'rgba(0,0,20,0)');vg.addColorStop(1,'rgba(0,0,20,.25)');cx.fillStyle=vg;cx.fillRect(0,H*.6,W,H*.4)}}
 let lastTs=0,ema=16,slow=0;
 function render2(t){G?drawGL(t):draw(t)}
-function loop(ts){if(ST.waves==0){render2(ts/1000);const dt=ts-lastTs;lastTs=ts;if(dt<200){ema=ema*.92+dt*.08;if(G&&ema>24&&Q>.5&&++slow>60){Q-=.25;slow=0;ema=16;fit()}}}else if(dirty){render2(4);dirty=false}requestAnimationFrame(loop)}
+let fr=0;function loop(ts){fr++;if(ST.waves==0&&document.body.classList.contains('drag')&&fr%2){requestAnimationFrame(loop);return}if(ST.waves==0){render2(ts/1000);const dt=ts-lastTs;lastTs=ts;if(dt<200){ema=ema*.92+dt*.08;if(G&&ema>24&&Q>.5&&++slow>60){Q-=.25;slow=0;ema=16;fit()}}}else if(dirty){render2(4);dirty=false}requestAnimationFrame(loop)}
 function tick(){const d=new Date(),m=String(d.getMinutes()).padStart(2,'0');const tm=ST.clock==1?`${String(d.getHours()).padStart(2,'0')}:${m}`:`${d.getHours()%12||12}:${m} ${d.getHours()<12?'AM':'PM'}`;
   $('#time').textContent=`${d.getMonth()+1}/${d.getDate()}  ${tm}`}
 $('#clk').insertAdjacentHTML('beforeend',g('clock'));
