@@ -71,7 +71,7 @@ window.SITE = {
       { title: 'The Agent', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/417601862', music: 'agent.wav' },
     ]},
     { title: 'More Games', icon: 'game', items: [
-      { title: 'Crazy Cattle 2D', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/1162638731' },
+      { title: 'Crazy Cattle 2D', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/1162638731', music: 'cc2d.wav' },
       { title: 'Absolute Gibberish generator', desc: 'Try on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/711775921' },
     ]},
   ]
