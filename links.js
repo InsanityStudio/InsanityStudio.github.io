@@ -50,7 +50,7 @@ window.SITE = {
     ]},
     { settings: true },
     { title: 'Tools', icon: 'wrench', items: [
-      { title: 's3uploader', desc: 'Upload an SB3 and overwrite large projects in seconds!', icon: 'upload', url: 'https://insanitystudio.github.io/s3uploader/', repo: 'https://github.com/InsanityStudio/s3uploader' },
+      { title: 's3uploader', desc: 'Upload SB3s and update large projects in seconds!', icon: 'upload', url: 'https://insanitystudio.github.io/s3uploader/', repo: 'https://github.com/InsanityStudio/s3uploader' },
       { title: 'PFP Studio', desc: 'Turn any image into a Scratch profile picture or studio thumbnail', icon: 'photo', url: 'https://insanitystudio.github.io/pfpstudio/', repo: 'https://github.com/InsanityStudio/pfpstudio' },
       { title: 'Screleted', desc: 'View any Scratch profile', icon: 'blocks', url: 'https://screleted.pages.dev', repo: 'https://github.com/InsanityStudio/screleted' },
       { title: 'Online Text Editor', desc: 'Self-explanatory', icon: 'notepad', url: 'https://onlinetxt.pages.dev', repo: 'https://github.com/InsanityStudio/text' },
