@@ -57,6 +57,12 @@ window.SITE = {
       { title: 'TOLORS Quoter', desc: 'Search and quote rejected Scratch suggestions', icon: 'search', url: 'https://tolors.pages.dev', repo: 'https://github.com/InsanityStudio/tolors' },
       { title: 'This Website', desc: 'The source code for this website', icon: 'code', url: 'https://github.com/InsanityStudio/InsanityStudio.github.io', repo: 'https://github.com/InsanityStudio/screleted' },
     ]},
+    { title: 'Game Ports', icon: 'disc', items: [
+      { title: 'Infinifrag', desc: 'Play in browser', icon: 'disc', url: 'https://InsanityStudio.github.io/infinifrag', repo: 'https://github.com/InsanityStudio/infinifrag' },
+      { title: 'Crazy Cattle 3D', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/1445563021/' },
+      { title: 'Krillion', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/1445574769/' },
+      { title: 'Run 3', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/1445750651/' },
+    ]},
     { title: 'Astronomical', icon: 'astro', items: [
       { title: 'Astronomical V', desc: 'Play on itch.io or Scratch', icon: 'img/astronomical-v.svg', iconPlain: true, fallbackIcon: 'astro5', url: 'https://itsenderium.itch.io/astronomical-v', repo: 'https://scratch.mit.edu/projects/863738897', background: 'astronomicalv.png', music: 'astronomicalv.mp3' },
       { title: 'Astronomical the Third', desc: 'Play on Scratch', icon: 'disc', url: 'https://scratch.mit.edu/projects/470794921' },
