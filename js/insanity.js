@@ -169,6 +169,40 @@ window.INSANITY = (function () {
     Object.assign(choices, { icons: ['modern', 'classic'], waves: ['on', 'off'], music: ['on', 'off'] });
   }
 
+  // ---------- upright phones ----------
+  // A narrow stage in place of the 1280x720 one, as tall as the screen allows.
+  // The numbers in constants.js are swapped for these and put back when it turns.
+  let wide = null, phone = false;
+  function fit() {
+    const ratio = innerWidth / innerHeight;
+    phone = ratio < 0.85;
+    document.body.classList.toggle('phone', phone);
+    wide = wide || JSON.parse(JSON.stringify({ stage: K.stage, cat: K.cat, item: K.item, sub: K.sub, options: K.options, dialog: K.dialog, lists: K.lists }));
+    const set = (to, from) => { for (const k in from) if (from[k] && typeof from[k] === 'object') set(to[k], from[k]); else to[k] = from[k]; };
+    set(K, wide);
+    if (!phone) return;
+    const w = Math.round(480 * Math.max(1, ratio / 0.6)), h = Math.round(w / ratio), x = 84, y = Math.round(h * 0.13) + 135;
+    set(K, {
+      stage: { w, h },
+      cat: { x, step: 98, gap: 106, y: y + 6, selY: y, labelY: y + 49, labelSize: 17 },
+      item: { x, selY: y + 156, belowY: y + 276, aboveY: y - 110, step: 60, iconSize: 42, titleX: 142, wideTitleX: 210, subY: y + 180 },
+      // a submenu takes the whole width: the list it came from slides out of view
+      sub: { shift: 190, parentX: -80, titleX: 118, valueX: w - 20, iconSize: 18, selIconSize: 32, above1Y: y + 40 },
+      options: { y: (y + 186) / 1.25, sortY: (y + 100) / 1.25 },
+      dialog: { yesX: w / 2 - 62 },
+      lists: { levels: { shift: 170 }, background: { arrowX: 1040 } }
+    });
+    const st = $('stage').style;
+    st.setProperty('--w', w + 'px'); st.setProperty('--h', h + 'px'); st.setProperty('--row', K.item.selY + 'px');
+  }
+  // the wave keeps its own size and fills the height of a phone
+  const waveView = (view) => {
+    if (!phone) return { scale: view.scale, ox: view.ox, oy: view.oy };
+    const scale = innerHeight / 720;
+    return { scale, ox: (innerWidth - 1280 * scale) / 2, oy: 0 };
+  };
+  const under = (y) => (phone ? Math.max(0, Math.min(1, (y - 78) / 34)) : 1);
+
   // once the framework's icons and wave are there
   function ready() {
     for (const c of window.MENU) {
@@ -342,5 +376,5 @@ window.INSANITY = (function () {
     second(item);
   }, true);
 
-  return { colourOptions, extendChoices, scroll, menu, ready, applied, iconTone, iconSet, restore, blank, preview, go, keys };
+  return { fit, waveView, under, colourOptions, extendChoices, scroll, menu, ready, applied, iconTone, iconSet, restore, blank, preview, go, keys };
 })();

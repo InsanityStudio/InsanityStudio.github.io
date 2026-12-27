@@ -33,6 +33,7 @@
   // ---------- scaling ----------
   const view = { scale: 1, ox: 0, oy: 0 };
   function resize() {
+    window.INSANITY.fit();
     view.scale = Math.min(innerWidth / K.stage.w, innerHeight / K.stage.h) || 1;
     view.ox = (innerWidth - K.stage.w * view.scale) / 2;
     view.oy = (innerHeight - K.stage.h * view.scale) / 2;
@@ -219,7 +220,7 @@
     dim = freeze !== null ? level : dim + (level - dim) * (1 - Math.pow(0.82, dt * 60));
     if (plain) $('wallpaper').style.filter = dim > 0.01 ? `brightness(${(1 - 0.148 * dim).toFixed(3)})` : '';
     Wave.draw({
-      time: waveTime, scale: view.scale, ox: view.ox, oy: view.oy,
+      time: waveTime, ...window.INSANITY.waveView(view),
       dpr: Math.min(window.devicePixelRatio || 1, 1.5),
       colors: shownColours, grey: plain ? 0 : grey, colour: plain ? 0 : colour, lift,
       wave: plain ? 0 : waveAlpha,

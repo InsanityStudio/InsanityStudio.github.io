@@ -327,7 +327,7 @@ window.Menu = (function () {
     $('dialogtext').textContent = d.text;
     $('yes').textContent = d.ok ? 'OK' : 'Yes';
     $('no').style.display = d.ok ? 'none' : '';
-    $('yes').style.left = (d.ok ? 640 : K.dialog.yesX) + 'px';
+    $('yes').style.left = (d.ok ? K.stage.w / 2 : K.dialog.yesX) + 'px';
   }
   function closeDialog() { S.dialog = null; A.dialog.t = 0; }
 
@@ -586,6 +586,7 @@ window.Menu = (function () {
       let x = o.x - P.shift * rel * sel - Math.max(0, o.rel - 1) * P.shift + Math.max(0, -o.rel) * 24;
       let visible = o.vis * fade;
       if (visible < 0.004 || y < -70 || y > 800) { alpha(n.root, 0); return; }
+      visible *= window.INSANITY.under(y);
       const current = 1 - rel;
       if (arrival) visible *= d < 0 ? arrival.above : arrival.items;
       y -= K.options.liftAbove * opt * clamp(-d);      // rows above move up a little
@@ -720,6 +721,8 @@ window.Menu = (function () {
 
     // options panel
     alpha($('options'), opt);
+    document.body.classList.toggle('picking', !!(S.choice || S.options));
+    document.body.classList.toggle('levels', !!(S.choice && S.choice.levels));
     style($('options'), 'transform', `translateX(${A.optionsX.v.toFixed(2)}px)`);
     alpha($('band'), opt);
     if (S.options) {

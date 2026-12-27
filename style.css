@@ -270,3 +270,47 @@ body.ready #stage { visibility: visible; }
 .light #band { background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .4) 6%, rgba(255, 255, 255, .3)); }
 .light #gamepic::after { background: linear-gradient(90deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .35) 60%, rgba(255, 255, 255, .5)); }
 @media (prefers-reduced-motion: reduce) { #gamepic { transition: none; } }
+
+/* ---------- upright phones (sizes and places from fit in insanity.js) ---------- */
+.phone #stage { width: var(--w); height: var(--h); --fs-title: 23px; --fs-sub: 17px; --fs-label: 17px; --fs-value: 18px; --fs-dialog: 21px; --fs-button: 23px; --fs-foot: 18px; }
+.phone .title { max-width: calc(var(--w) - 146px); overflow: hidden; text-overflow: ellipsis; }
+.phone .title.glow { padding: 0 12px; margin-left: -12px; max-width: calc(var(--w) - 126px); }
+.phone .subitem .title { max-width: calc(var(--w) - 134px); }
+.phone .subtitle { width: calc(var(--w) - 154px); height: auto; line-height: 21px; white-space: normal; }
+.phone .subitem .subtitle { width: calc(var(--w) - 138px); }
+.phone .value { left: auto; right: 0; }
+.phone #backarrow { left: 22px; top: calc(var(--row) - 8px); }
+.phone #backarrow::after { content: ''; position: absolute; left: -22px; top: -30px; width: 62px; height: 60px; }
+.phone .ibox::before { left: -60px; width: 120px; top: -58px; height: 116px; }
+.phone #clockbox { left: calc(var(--w) - 196px); top: 22px; }
+.phone #clocktext { right: 1246px; }
+.phone #clockface { left: 161px; }
+.phone #hint { left: calc(var(--w) - 156px); top: calc(var(--h) - 60px); transform: scale(1.3); transform-origin: 0 0; }
+.phone #band { left: 0; width: var(--w); top: calc(var(--row) - 81px); }
+.phone .panel { width: 205px; }
+.phone .panel::before { width: 100%; background: linear-gradient(rgba(6, 12, 24, .42), rgba(6, 12, 24, .42)), rgba(var(--panel), .74); }
+.phone.light .panel::before { background: rgba(var(--panel), .9); }
+/* names stop short of an open side panel, and descriptions make way for it */
+.phone.picking .subtitle, .phone.levels .title { visibility: hidden !important; }
+.phone.picking .title, .phone.picking .title.glow { max-width: calc(var(--w) - 356px); }
+.phone.picking .subitem .title { max-width: calc(var(--w) - 332px); }
+.phone #choice, .phone #choice2, .phone #options { left: calc(var(--w) - 205px); }
+.phone #choicelist, .phone #optionslist, .phone #levellist { transform: scale(1.25); transform-origin: 0 0; }
+.phone #preview { display: none; }
+.phone .overlay, .phone #boot { width: var(--w); height: var(--h); }
+.phone .rule.top { top: 110px; }
+.phone .rule.bottom { top: calc(var(--h) - 130px); }
+.phone #dialogtext { left: 24px; width: calc(var(--w) - 48px); top: calc(var(--h) * .42); transform: translateY(-100%); line-height: 30px; }
+.phone #dialog button { top: calc(var(--h) * .42 + 34px); width: 110px; height: 44px; margin-left: -55px; line-height: 44px; }
+.phone #no { left: calc(var(--w) / 2 + 62px); }
+.phone .foot { top: calc(var(--h) - 118px); height: 40px; line-height: 40px; }
+.phone #dialoghintenter { left: calc(var(--w) / 2 - 90px); }
+.phone #dialoghintback { left: calc(var(--w) / 2 + 90px); }
+.phone .foot.single, .phone #screen.message .foot.single { left: calc(var(--w) / 2); }
+.phone #screentitle { width: var(--w); top: 60px; }
+.phone #screenart { left: calc(var(--w) / 2 - 70px); }
+.phone #screenbody, .phone #screen.message #screenbody { left: 24px; width: calc(var(--w) - 48px); font-size: 19px; }
+.phone #screen.message #screentitle { left: 62px; top: 74px; }
+.phone #screen.message #screenart { left: 24px; top: 69px; }
+.phone #bootmark { left: 0; width: var(--w); top: calc(var(--h) * .44); font-size: 42px; letter-spacing: 3px; }
+.phone #anykey { width: var(--w); top: calc(var(--h) * .44); font-size: 20px; line-height: 30px; }
