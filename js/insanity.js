@@ -163,7 +163,8 @@ window.INSANITY = (function () {
     return Math.max(0, rows[n].y + (rows[n + 1].y - rows[n].y) * (pos - n) - 600);
   }
   function extendChoices(choices) {
-    // the first value of each is the default: Ice, Modern icons
+    // the first value of each is the default: Ice with sparkles, Modern icons
+    for (const k of ['theme', 'background']) choices[k] = ['original', ...choices[k].filter((v) => v !== 'original')];
     choices.colour.push(...D.themes.map((t, i) => id(i)));
     choices.colour.unshift(id(D.themes.findIndex((t) => t.name === 'Ice')));
     Object.assign(choices, { icons: ['modern', 'classic'], waves: ['on', 'off'], music: ['on', 'off'] });
@@ -255,7 +256,7 @@ window.INSANITY = (function () {
     // on the White theme the glass has to be smokier to look dark
     for (const stop of $('glassfill').children) {
       stop.setAttribute('stop-opacity', s.colour === WHITE ? 0.78 : 0.5);
-      if (stop === $('glassfill').firstElementChild) stop.setAttribute('stop-color', s.colour === WHITE ? '#3a414d' : '#6b7482');
+      if (stop === $('glassfill').firstElementChild) stop.setAttribute('stop-color', s.colour === WHITE ? '#3a414d' : '#98a3b4');
     }
     for (const node of document.querySelectorAll('.glasslight')) node.setAttribute('flood-color', light);
     return K.iconTone[s.colour] || null;

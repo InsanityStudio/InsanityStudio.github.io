@@ -37,7 +37,7 @@
       <stop offset="1" stop-color="#ffffff" stop-opacity="0.42"/>
     </linearGradient>
     <linearGradient id="glassfill" x1="0" y1="8" x2="0" y2="92" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#6b7482" stop-opacity="0.5"/><stop offset="0.46" stop-color="#262b34" stop-opacity="0.5"/><stop offset="0.54" stop-color="#0b0e14" stop-opacity="0.52"/><stop offset="1" stop-color="#030508" stop-opacity="0.42"/>
+      <stop offset="0" stop-color="#98a3b4" stop-opacity="0.5"/><stop offset="0.46" stop-color="#485160" stop-opacity="0.5"/><stop offset="0.54" stop-color="#1d232d" stop-opacity="0.52"/><stop offset="1" stop-color="#030508" stop-opacity="0.42"/>
     </linearGradient>
     <filter id="glass" filterUnits="userSpaceOnUse" x="-25" y="-25" width="150" height="150" color-interpolation-filters="sRGB">
       <feComponentTransfer in="SourceAlpha" result="solid"><feFuncA type="linear" slope="2.6"/></feComponentTransfer>
@@ -46,13 +46,13 @@
       <feComposite in2="solid" operator="out"/><feComponentTransfer result="shadow"><feFuncR type="linear" slope="0"/><feFuncG type="linear" slope="0"/><feFuncB type="linear" slope="0"/><feFuncA type="linear" slope="0.4"/></feComponentTransfer>
       <feGaussianBlur in="solid" stdDeviation="5"/><feOffset dx="1" dy="2" result="soft"/>
       <feComposite in="solid" in2="soft" operator="out" result="inner"/>
-      <feComposite in="light" in2="inner" operator="in"/><feComponentTransfer result="glow"><feFuncA type="linear" slope="0.62"/></feComponentTransfer>
+      <feComposite in="light" in2="inner" operator="in"/><feComponentTransfer result="glow"><feFuncA type="linear" slope="0.8"/></feComponentTransfer>
       <feOffset in="solid" dx="1.3" dy="2"/><feGaussianBlur stdDeviation="0.45" result="low"/>
       <feComposite in="solid" in2="low" operator="out" result="toprim"/>
-      <feComposite in="light" in2="toprim" operator="in"/><feComponentTransfer result="top"><feFuncA type="linear" slope="0.85"/></feComponentTransfer>
+      <feComposite in="light" in2="toprim" operator="in"/><feComponentTransfer result="top"><feFuncA type="linear" slope="1"/></feComponentTransfer>
       <feOffset in="solid" dx="-1.1" dy="-1.6"/><feGaussianBlur stdDeviation="0.45" result="high"/>
       <feComposite in="solid" in2="high" operator="out" result="lowrim"/>
-      <feComposite in="light" in2="lowrim" operator="in"/><feComponentTransfer result="bottom"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feComposite in="light" in2="lowrim" operator="in"/><feComponentTransfer result="bottom"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
       <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="glow"/><feMergeNode in="bottom"/><feMergeNode in="top"/></feMerge>
     </filter>
     <!-- soft shading just inside every edge, deepest under the upper edges -->
@@ -137,10 +137,9 @@
     </div>
   </div>
 
-  <!-- green-triangle hint; stills/cat-game.png. The T key does the same. -->
+  <!-- the T key opens the options -->
   <div id="hint" title="Press T for options">
-    <svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.4" fill="#101214" stroke="#5a5e66" stroke-width="1"/><path d="M7 3.4L10.4 9.3H3.6Z" fill="none" stroke="#18c964" stroke-width="1.3" stroke-linejoin="round"/></svg>
-    <span>: Options</span>
+    <kbd>T</kbd>Options
   </div>
 
   <div id="preview" aria-hidden="true"></div>
@@ -156,8 +155,8 @@
     <button id="no" data-btn="1">No</button>
     <div class="rule bottom"></div>
     <!-- footer as in stills/dialog.png; the Enter and Escape keys do the same -->
-    <div class="foot" id="dialoghintenter" title="Enter key"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2L12 12M12 2L2 12"/></svg>Enter</div>
-    <div class="foot" id="dialoghintback" title="Escape key"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6"/></svg>Back</div>
+    <div class="foot" id="dialoghintenter" title="Enter key"><kbd>Enter</kbd>Select</div>
+    <div class="foot" id="dialoghintback" title="Escape key"><kbd>Esc</kbd>Back</div>
   </div>
 
   <div id="screen" class="overlay">
@@ -166,7 +165,7 @@
     <div id="screenart"></div>
     <div id="screenbody"></div>
     <div class="rule bottom"></div>
-    <div class="foot single" title="Escape key"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6"/></svg>Back</div>
+    <div class="foot single" title="Escape key"><kbd>Esc</kbd>Back</div>
   </div>
 
   <div id="boot">
