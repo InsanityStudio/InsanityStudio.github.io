@@ -320,3 +320,6 @@ kbd { display: inline-block; font: inherit; font-size: .82em; line-height: 1.35;
 .phone #screen.message #screenart { left: 24px; top: 69px; }
 .phone #bootmark { left: 0; width: var(--w); top: calc(var(--h) * .44); font-size: 42px; letter-spacing: 3px; }
 .phone #anykey { width: var(--w); top: calc(var(--h) * .44); font-size: 20px; line-height: 30px; }
+
+/* zoomed in by a phone all the same: let two fingers zoom back out (input.js) */
+.zoomed, .zoomed body { touch-action: pan-x pan-y pinch-zoom; }

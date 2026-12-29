@@ -19,7 +19,7 @@ window.Sound = (function () {
   // Browsers only allow audio after a key press or click.
   function unlock() {
     const c = context();
-    if (c && c.state === 'suspended') c.resume().catch(() => {});
+    if (c && c.state !== 'running') c.resume().catch(() => {});
   }
 
   // ---------- preparing ----------
@@ -124,7 +124,7 @@ window.Sound = (function () {
   }
 
   return {
-    unlock, play, startBoot, bootTick, stopBoot, ready, blocked, running,
+    context, unlock, play, startBoot, bootTick, stopBoot, ready, blocked, running,
     setEnabled: (v) => { enabled = v; if (!v) stopBoot(); },
     loaded: () => Object.fromEntries(Object.entries(buffers).map(([k, b]) => [k, +b.duration.toFixed(3)]))
   };

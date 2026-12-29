@@ -108,6 +108,20 @@ window.Input = (function () {
     });
     addEventListener('contextmenu', (e) => { e.preventDefault(); if (!spent && !skip('click')) send('options'); });
 
+    let lastTap = 0;
+    const zoomed = () => !!window.visualViewport && visualViewport.scale > 1.01;
+    addEventListener('touchend', (e) => {
+      const quick = e.timeStamp - lastTap < 500;
+      lastTap = e.timeStamp;
+      if (!quick || zoomed() || !e.cancelable) return;
+      e.preventDefault();
+      const t = e.changedTouches[0];
+      if (e.touches.length || swiped) return;
+      e.target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: t.clientX, clientY: t.clientY }));
+    }, { passive: false });
+    addEventListener('gesturestart', (e) => { if (!zoomed()) e.preventDefault(); }, { passive: false });
+    if (window.visualViewport) visualViewport.addEventListener('resize', () => document.documentElement.classList.toggle('zoomed', zoomed()));
+
     let wheel = 0;
     addEventListener('wheel', (e) => {
       e.preventDefault();

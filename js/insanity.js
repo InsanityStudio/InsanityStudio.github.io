@@ -287,8 +287,62 @@ window.INSANITY = (function () {
   }
 
   // ---------- game picture and music, after a second on a name ----------
-  let on = null, wait = 0, audio = null;
+  // A tune is { ready, volume, stop() }. iPhones ignore the volume of an audio
+  // element, and only let it start during a tap. So on touch screens a short copy
+  // (clips/, made by build/clips.sh) plays through the same output as the menu
+  // sounds, which has neither limit; elsewhere the song itself is streamed.
+  let on = null, wait = 0, audio = null, clip = null;
   const fading = new Set();
+  const touchOnly = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const clipOf = (song) => encodeURI(`clips/${song.replace(/\.\w+$/, '')}.mp3`);
+  function loadClip(song) {
+    if (clip && clip.song === song) return clip.sound;
+    const ctx = window.Sound.context();
+    const sound = !ctx ? Promise.reject(new Error('no audio')) : fetch(clipOf(song)).then((r) => {
+      if (!r.ok) throw new Error('no clip');
+      return r.arrayBuffer();
+    }).then((bytes) => new Promise((done, fail) => ctx.decodeAudioData(bytes, done, fail)));
+    const mine = clip = { song, sound };
+    sound.catch(() => { if (clip === mine) clip = null; });     // try again next time
+    return sound;
+  }
+  function stream(song) {
+    const a = new Audio(song);
+    let level = 0;
+    a.loop = true; a.volume = 0;
+    // a browser that cannot read the song's own file (Chrome and cc2d.wav) gets the copy
+    a.onerror = () => { a.onerror = null; a.src = clipOf(song); a.play().catch(() => {}); };
+    a.play().catch(() => {});
+    return {
+      get ready() { return !a.paused; },
+      get volume() { return level; }, set volume(v) { a.volume = level = v; },
+      stop() { a.onerror = null; a.pause(); a.removeAttribute('src'); }
+    };
+  }
+  function tune(song) {
+    if (!touchOnly || location.protocol === 'file:') return stream(song);
+    let level = 0, inner = null, source = null, gain = null, stopped = false;
+    // heard even with the phone's silent switch on, as other music is
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* stays as it is */ }
+    loadClip(song).then((buffer) => {
+      if (stopped) return;
+      const ctx = window.Sound.context();
+      source = ctx.createBufferSource(); gain = ctx.createGain();
+      source.buffer = buffer; source.loop = true; gain.gain.value = 0;
+      source.connect(gain).connect(ctx.destination);
+      source.start();
+    }).catch(() => { if (!stopped) inner = stream(song); });
+    return {
+      get ready() { return inner ? inner.ready : !!source && window.Sound.context().state === 'running'; },
+      get volume() { return level; },
+      set volume(v) {
+        level = v;
+        if (inner) inner.volume = v;
+        else if (gain) gain.gain.setTargetAtTime(v, window.Sound.context().currentTime, 0.015);
+      },
+      stop() { stopped = true; if (inner) inner.stop(); if (source) { source.stop(); source.disconnect(); gain.disconnect(); } }
+    };
+  }
   function preview(dt, awake) {
     const M = window.Menu, item = awake && !M.busy() && !M.S.stack.length && !document.hidden ? M.currentItem() : null;
     const has = item && (item.picture || item.music) ? item : null;
@@ -305,21 +359,21 @@ window.INSANITY = (function () {
         img.src = on.picture;
       }
       if (on.music && settings.music === 'on') {
-        const a = audio = new Audio(on.music);
-        a.loop = true; a.volume = 0;
-        a.play().catch(() => { if (audio === a) audio = null; });
+        audio = tune(on.music);
       }
+    } else if (touchOnly && wait > 0.35 && on.music && settings.music === 'on' && location.protocol !== 'file:') {
+      loadClip(on.music).catch(() => {});       // ready by the time it is due, but not while flicking past
     }
-    if (audio && !audio.paused) audio.volume = Math.min(0.8, audio.volume + dt * 0.66);
+    if (audio && audio.ready) audio.volume = Math.min(0.8, audio.volume + dt * 0.66);
     for (const a of fading) {
       a.volume = Math.max(0, a.volume - dt * 1.6);
-      if (!a.volume) { a.pause(); a.removeAttribute('src'); fading.delete(a); }
+      if (!a.volume) { a.stop(); fading.delete(a); }
     }
   }
   // nothing plays on while the tab is hidden (the frame loop stops there)
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) return;
-    for (const a of [...fading, audio]) if (a) a.pause();
+    for (const a of [...fading, audio]) if (a) a.stop();
     fading.clear(); audio = null; on = null;
     $('gamepic').classList.remove('on');
   });
